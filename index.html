@@ -99,6 +99,13 @@ button{font:inherit;color:inherit}
 .store-link::after{position:absolute;right:0;bottom:0;left:0;height:2px;content:"";background:var(--accent);
   transform:scaleX(0);transform-origin:left center;transition:transform .3s cubic-bezier(.2,1,.3,1)}
 .store-link:hover::after{transform:scaleX(1)}
+.trio{display:flex;flex-direction:column;gap:.55rem;margin-top:1.4rem}
+.trio a{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .8rem;width:fit-content;color:var(--ink);text-decoration:none}
+.trio b{position:relative;font-family:var(--disp);font-size:clamp(1.9rem,3.4vw,2.9rem);font-weight:700;line-height:1.05}
+.trio b::after{position:absolute;right:0;bottom:2px;left:0;height:2px;content:"";background:var(--accent);
+  transform:scaleX(0);transform-origin:left center;transition:transform .3s cubic-bezier(.2,1,.3,1)}
+.trio a:hover b::after{transform:scaleX(1)}
+.trio span{color:var(--muted);font-size:.95rem}
 
 @media(max-width:860px){
   .scrub__route{right:max(.75rem,env(safe-area-inset-right));left:max(.75rem,env(safe-area-inset-left));
@@ -171,7 +178,7 @@ button{font:inherit;color:inherit}
 
 @media(prefers-reduced-motion:reduce){
   .chapter{min-height:100dvh!important}
-  .journey-cue,.store-link::after,.game-row,.game-row em .arr,.hello-pill,.foot-col a{transition:none}
+  .journey-cue,.store-link::after,.trio b::after,.game-row,.game-row em .arr,.hello-pill,.foot-col a{transition:none}
   .brand:hover svg path{animation:none}
 }
 </style>
@@ -246,11 +253,11 @@ button{font:inherit;color:inherit}
     <article class="chapter" id="quiet" data-band data-align="left" style="min-height:100dvh">
       <div class="chapter__pin"><div class="chapter__copy">
         <h2 class="chapter__title" data-en="Five minute worlds" data-tr="Beş dakikalık dünyalar">Five minute worlds</h2>
-        <p class="chapter__body" data-en="Surge Sudoku races live opponents on the same board. Pocket Caper steers two tiny thieves across museum rooftops. Slash Pop is a thirty second color slicing sprint." data-tr="Surge Sudoku aynı tahtada canlı rakiplerle yarıştırır. Pocket Caper iki minik hırsızı müze çatılarında gezdirir. Slash Pop ise otuz saniyelik bir renk kesme sprinti.">Surge Sudoku races live opponents on the same board. Pocket Caper steers two tiny thieves across museum rooftops. Slash Pop is a thirty second color slicing sprint.</p>
-        <div class="chapter__actions">
-          <a class="store-link" href="https://apps.apple.com/app/id6785522734" target="_blank" rel="noopener"><svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.6zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>Surge Sudoku</a>
-          <a class="store-link" href="https://apps.apple.com/app/id6816392272" target="_blank" rel="noopener"><svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.6zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>Pocket Caper</a>
-          <a class="store-link" href="https://apps.apple.com/app/id6764071900" target="_blank" rel="noopener"><svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.6zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>Slash Pop</a>
+        <p class="chapter__body" data-en="Three small games for stolen minutes." data-tr="Çalıntı dakikalar için üç küçük oyun.">Three small games for stolen minutes.</p>
+        <div class="trio">
+          <a href="https://apps.apple.com/app/id6785522734" target="_blank" rel="noopener"><b>Surge Sudoku</b><span data-en="live races on the same board" data-tr="aynı tahtada canlı yarış">live races on the same board</span></a>
+          <a href="https://apps.apple.com/app/id6816392272" target="_blank" rel="noopener"><b>Pocket Caper</b><span data-en="two thieves, one diamond" data-tr="iki hırsız, tek elmas">two thieves, one diamond</span></a>
+          <a href="https://apps.apple.com/app/id6764071900" target="_blank" rel="noopener"><b>Slash Pop</b><span data-en="thirty seconds of color slicing" data-tr="otuz saniyelik renk kesme">thirty seconds of color slicing</span></a>
         </div>
       </div></div>
     </article>
