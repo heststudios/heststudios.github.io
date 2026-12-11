@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hest Studios — Games with soul</title>
-<meta name="description" content="Hest Studios is a one-person game studio between Istanbul and Torino. Five games live on the App Store: Route Tycoon, Slash Pop, Idle Ferry Empire, Striker Tycoon and Surge Sudoku.">
+<meta name="description" content="Hest Studios is a one-person game studio between Istanbul and Torino. Seven games live on the App Store: Route Tycoon, Slash Pop, Idle Ferry Empire, Striker Tycoon, Surge Sudoku, Pocket Caper and Partyo.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0B0B10">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,6 +53,8 @@ nav.stuck{background:rgba(11,11,16,.82);-webkit-backdrop-filter:blur(14px);backd
 .hi3{width:clamp(50px,6vw,84px);height:clamp(50px,6vw,84px);left:28%;top:36%;--r:-4deg;animation-delay:-4s}
 .hi4{width:clamp(74px,9vw,128px);height:clamp(74px,9vw,128px);right:7%;top:26%;--r:7deg;animation-delay:-1s}
 .hi5{width:clamp(58px,7vw,100px);height:clamp(58px,7vw,100px);right:17%;top:60%;--r:-6deg;animation-delay:-3s}
+.hi6{width:clamp(50px,6vw,84px);height:clamp(50px,6vw,84px);right:8%;top:78%;--r:5deg;animation-delay:-5s}
+.hi7{width:clamp(54px,6.4vw,92px);height:clamp(54px,6.4vw,92px);left:9%;top:79%;--r:-5deg;animation-delay:-6s}
 .hero-in{position:relative;z-index:2;max-width:760px}
 .hero-in .lab{color:var(--gold)}
 h1{font-size:clamp(44px,7.4vw,96px);font-weight:900;letter-spacing:-.03em;line-height:.98;margin:16px 0 18px}
@@ -68,7 +70,7 @@ h1{font-size:clamp(44px,7.4vw,96px);font-weight:900;letter-spacing:-.03em;line-h
 .btn:active{transform:scale(.97)}
 .hero-scroll{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:var(--faint);z-index:2}
 @media(max-width:760px){
-  .hi3{display:none}
+  .hi3,.hi6,.hi7{display:none}
   .hi1{left:3%;top:16%}.hi2{left:6%;top:70%}.hi4{right:3%;top:18%}.hi5{right:6%;top:72%}
 }
 
@@ -161,10 +163,12 @@ footer .fl a:hover{color:var(--ink)}
   <span class="hero-ico hi3"><img src="assets/sud-icon.jpg" alt="Surge Sudoku"></span>
   <span class="hero-ico hi4"><img src="assets/str-icon.jpg" alt="Striker Tycoon"></span>
   <span class="hero-ico hi5"><img src="assets/sp-icon.jpg" alt="Slash Pop"></span>
+  <span class="hero-ico hi6"><img src="assets/pc-icon.jpg" alt="Pocket Caper"></span>
+  <span class="hero-ico hi7"><img src="assets/pty-icon.jpg" alt="Partyo"></span>
   <div class="hero-in">
     <span class="lab" data-en="Independent game studio — Istanbul × Torino" data-tr="Bağımsız oyun stüdyosu — İstanbul × Torino">Independent game studio — Istanbul × Torino</span>
     <h1 data-en="Games with soul." data-tr="Ruhu olan oyunlar.">Games with soul.</h1>
-    <p class="hero-sub" data-en="Makers of &lt;b&gt;Route Tycoon&lt;/b&gt;, &lt;b&gt;Slash Pop&lt;/b&gt;, &lt;b&gt;Idle Ferry Empire&lt;/b&gt;, &lt;b&gt;Striker Tycoon&lt;/b&gt; and &lt;b&gt;Surge Sudoku&lt;/b&gt; — five games live on the App Store, all from a one-person studio." data-tr="&lt;b&gt;Route Tycoon&lt;/b&gt;, &lt;b&gt;Slash Pop&lt;/b&gt;, &lt;b&gt;Idle Ferry Empire&lt;/b&gt;, &lt;b&gt;Striker Tycoon&lt;/b&gt; ve &lt;b&gt;Surge Sudoku&lt;/b&gt;'nun yapımcısı — App Store'da beş oyun, hepsi tek kişilik bir stüdyodan.">Makers of <b>Route Tycoon</b>, <b>Slash Pop</b>, <b>Idle Ferry Empire</b>, <b>Striker Tycoon</b> and <b>Surge Sudoku</b> — five games live on the App Store, all from a one-person studio.</p>
+    <p class="hero-sub" data-en="Tycoons, party nights, puzzle heists — &lt;b&gt;seven games live on the App Store&lt;/b&gt;, all designed, built and shipped by one person." data-tr="Tycoon'lar, parti geceleri, soygun bulmacaları — &lt;b&gt;App Store'da yedi oyun yayında&lt;/b&gt;, hepsi tek kişi tarafından tasarlanıp yayınlandı.">Tycoons, party nights, puzzle heists — <b>seven games live on the App Store</b>, all designed, built and shipped by one person.</p>
     <div class="cta-row">
       <a class="btn gold" href="#games" data-en="Explore the games" data-tr="Oyunları keşfet">Explore the games</a>
       <a class="btn ghost" href="#say" data-en="Say hello" data-tr="Merhaba de">Say hello</a>
@@ -240,10 +244,36 @@ footer .fl a:hover{color:var(--ink)}
   </div>
 </section>
 
+<section class="world" id="g-pc">
+  <div class="wbg" style="background-image:url('assets/pc-s1.jpg')"></div>
+  <div class="wscrim"></div>
+  <div class="win">
+    <div class="rv">
+      <span class="wnum" data-en="06 / HEIST PUZZLE" data-tr="06 / SOYGUN BULMACASI">06 / HEIST PUZZLE</span>
+      <div class="wname"><img src="assets/pc-icon.jpg" alt=""><h2>Pocket Caper</h2></div>
+      <p class="wdesc" data-en="Two thieves, one plan — plot both routes, slip past the guards and vanish with the diamond." data-tr="İki hırsız, tek plan — iki rotayı da kur, nöbetçilerden sıyrıl, elmasla birlikte sırra kadem bas.">Two thieves, one plan — plot both routes, slip past the guards and vanish with the diamond.</p>
+      <a class="store" href="https://apps.apple.com/app/id6816392272" target="_blank" rel="noopener"><svg viewBox="0 0 384 512" fill="currentColor"><path d="M318.7 268c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.6zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span data-en="Download on the App Store" data-tr="App Store'dan indir">Download on the App Store</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="world" id="g-pty">
+  <div class="wbg" style="background-image:url('assets/pty-s1.jpg')"></div>
+  <div class="wscrim"></div>
+  <div class="win">
+    <div class="rv">
+      <span class="wnum" data-en="07 / PARTY GAMES · ONE PHONE" data-tr="07 / PARTİ OYUNLARI · TEK TELEFON">07 / PARTY GAMES · ONE PHONE</span>
+      <div class="wname"><img src="assets/pty-icon.jpg" alt=""><h2>Partyo</h2></div>
+      <p class="wdesc" data-en="Eight party games on one phone — guess on your forehead, dodge forbidden words, find the mole, survive the vampires." data-tr="Tek telefonda sekiz parti oyunu — alnında tahmin et, yasaklı kelimelere yakalanma, köstebeği bul, vampir gecesini atlat.">Eight party games on one phone — guess on your forehead, dodge forbidden words, find the mole, survive the vampires.</p>
+      <a class="store" href="https://apps.apple.com/app/id6829203091" target="_blank" rel="noopener"><svg viewBox="0 0 384 512" fill="currentColor"><path d="M318.7 268c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.6zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span data-en="Download on the App Store" data-tr="App Store'dan indir">Download on the App Store</span></a>
+    </div>
+  </div>
+</section>
+
 <section class="next">
   <span class="lab" data-en="Next from the studio" data-tr="Stüdyodan sırada">Next from the studio</span>
   <div class="next-row rv">
-    <b>Last Clearance</b><b>Pocket Caper</b>
+    <b>Last Clearance</b>
     <span class="lab" data-en="In development" data-tr="Geliştirmede">In development</span>
   </div>
 </section>
@@ -251,9 +281,9 @@ footer .fl a:hover{color:var(--ink)}
 <section class="studio" id="studio">
   <span class="lab" data-en="The studio" data-tr="Stüdyo">The studio</span>
   <p class="manif rv" data-en="No trend-chasing. Just the &lt;em&gt;feeling of a city&lt;/em&gt;, turned into play." data-tr="Trend kovalamak yok. Sadece bir &lt;em&gt;şehrin hissi&lt;/em&gt; — oyuna dönüşmüş.">No trend-chasing. Just the <em>feeling of a city</em>, turned into play.</p>
-  <p class="studio-sub rv" data-en="Every Hest game starts from a real place — a minibus line, a ferry dock, a football pitch, a quiet puzzle before bed. One person designs, codes, draws and ships all of it." data-tr="Her Hest oyunu gerçek bir yerden başlar — bir dolmuş hattı, bir vapur iskelesi, bir futbol sahası, uyumadan önce sakin bir bulmaca. Hepsini tek kişi tasarlar, yazar, çizer ve yayınlar.">Every Hest game starts from a real place — a minibus line, a ferry dock, a football pitch, a quiet puzzle before bed. One person designs, codes, draws and ships all of it.</p>
+  <p class="studio-sub rv" data-en="Every Hest game starts from a real place — a minibus line, a ferry dock, a football pitch, a living room full of friends, a quiet puzzle before bed. One person designs, codes, draws and ships all of it." data-tr="Her Hest oyunu gerçek bir yerden başlar — bir dolmuş hattı, bir vapur iskelesi, bir futbol sahası, arkadaş dolu bir salon, uyumadan önce sakin bir bulmaca. Hepsini tek kişi tasarlar, yazar, çizer ve yayınlar.">Every Hest game starts from a real place — a minibus line, a ferry dock, a football pitch, a living room full of friends, a quiet puzzle before bed. One person designs, codes, draws and ships all of it.</p>
   <div class="facts rv">
-    <div><div class="n cn" data-n="5">0</div><div class="l" data-en="Games live" data-tr="Yayında oyun">Games live</div></div>
+    <div><div class="n cn" data-n="7">0</div><div class="l" data-en="Games live" data-tr="Yayında oyun">Games live</div></div>
     <div><div class="n">2026</div><div class="l" data-en="Established" data-tr="Kuruluş">Established</div></div>
     <div><div class="n">IST×TOR</div><div class="l" data-en="Two cities" data-tr="İki şehir">Two cities</div></div>
     <div><div class="n cn" data-n="1">0</div><div class="l" data-en="Person studio" data-tr="Kişilik stüdyo">Person studio</div></div>
