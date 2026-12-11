@@ -7,16 +7,15 @@
 <meta name="description" content="Hest Studios is a one-person game studio between Istanbul and Torino. Seven games live on the App Store.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0F1D2B">
-<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23F2766B'/%3E%3Ctext x='50' y='72' text-anchor='middle' font-family='Arial Black,Arial' font-size='58' font-weight='900' fill='%230F1D2B'%3EH%3C/text%3E%3C/svg%3E">
 <style>
 :root{
-  --bg:#0F1D2B; --ink:#F4EFE4; --muted:rgba(244,239,228,.62); --faint:rgba(244,239,228,.38);
+  --bg:#0F1D2B; --surface:#16293B; --ink:#F4EFE4; --muted:rgba(244,239,228,.62); --faint:rgba(244,239,228,.38);
   --hairline:rgba(244,239,228,.14); --accent:#F2766B;
-  --disp:'Cabinet Grotesk',system-ui,sans-serif;
+  --disp:'Caveat',cursive;
   --body:'Inter Tight',system-ui,sans-serif;
   --mono:'JetBrains Mono',monospace;
 }
@@ -32,12 +31,12 @@ button{font:inherit;color:inherit}
   padding:1rem clamp(1.25rem,4vw,3rem);pointer-events:none;
   background:linear-gradient(to bottom,rgba(15,29,43,.8),transparent)}
 .site-nav>*{pointer-events:auto}
-.brand{display:inline-flex;align-items:center;gap:.6rem;color:var(--ink);text-decoration:none;
-  font-family:var(--disp);font-weight:800;font-size:1rem}
-.brand .mk{display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:.55rem;
-  background:var(--accent);color:var(--bg);font-size:1.05rem;font-weight:800;
-  transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
-.brand:hover .mk{transform:rotate(-8deg)}
+.brand{position:relative;display:inline-block;color:var(--ink);text-decoration:none;
+  font-family:var(--disp);font-weight:700;font-size:1.65rem;line-height:1;letter-spacing:.01em}
+.brand svg{position:absolute;right:-3px;bottom:-8px;left:0;width:100%;height:10px;overflow:visible}
+.brand svg path{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:130;stroke-dashoffset:0}
+.brand:hover svg path{animation:redraw .6s ease}
+@keyframes redraw{from{stroke-dashoffset:130}to{stroke-dashoffset:0}}
 .site-nav nav{display:flex;align-items:center;gap:clamp(.9rem,2.2vw,1.8rem)}
 .site-nav nav a{color:var(--muted);font-size:.92rem;font-weight:500;text-decoration:none}
 .site-nav nav a:hover{color:var(--ink)}
@@ -50,15 +49,15 @@ button{font:inherit;color:inherit}
 .hero{min-height:100dvh;display:grid;place-items:center;text-align:center;scroll-snap-align:start;
   padding:7rem clamp(1.25rem,5vw,4rem) 5rem;position:relative}
 .hero .kicker{color:var(--accent);font-family:var(--mono);font-size:.8rem;letter-spacing:.04em}
-.hero h1{margin:.9rem 0 1.1rem;font-family:var(--disp);font-weight:800;letter-spacing:-.02em;line-height:.98;
-  font-size:clamp(3rem,8.5vw,7.5rem);text-wrap:balance}
+.hero h1{margin:.9rem 0 1.1rem;font-family:var(--disp);font-weight:700;letter-spacing:0;line-height:.92;
+  font-size:clamp(3.4rem,9vw,8rem);text-wrap:balance}
 .hero p{max-width:36em;margin:0 auto 2rem;color:var(--muted);font-size:clamp(1rem,1.4vw,1.2rem)}
 .hero .icons{display:flex;justify-content:center;gap:clamp(.5rem,1.4vw,1rem);margin-bottom:2.2rem;flex-wrap:wrap}
 .hero .icons img{width:clamp(2.6rem,4.6vw,3.4rem);border-radius:24%;box-shadow:0 12px 26px -12px rgba(0,0,0,.7);
   transition:transform .35s cubic-bezier(.2,1.6,.4,1)}
 .hero .icons img:hover{transform:translateY(-6px) rotate(-4deg)}
 .journey-cue{display:inline-flex;align-items:center;gap:.55rem;padding:.85rem 1.5rem;border:1px solid var(--hairline);
-  border-radius:999px;color:var(--ink);font-family:var(--disp);font-size:.95rem;font-weight:700;text-decoration:none;
+  border-radius:999px;color:var(--ink);font-family:var(--disp);font-size:1.2rem;font-weight:600;text-decoration:none;
   transition:background .3s,border-color .3s,color .3s,transform .2s}
 .journey-cue:hover{border-color:var(--accent);background:var(--accent);color:var(--bg)}
 .journey-cue:active{transform:translateY(2px)}
@@ -73,11 +72,11 @@ button{font:inherit;color:inherit}
 .poster__in{position:relative;z-index:2;width:100%;max-width:72rem;margin:0 auto;
   padding:0 clamp(1.25rem,5vw,4rem) clamp(2.6rem,6vh,4.5rem);display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
 .poster__num{color:var(--accent);font-family:var(--mono);font-size:.8rem;letter-spacing:.06em}
-.poster__name{margin:.5rem 0 .6rem;font-family:var(--disp);font-weight:800;letter-spacing:-.02em;line-height:.96;
-  font-size:clamp(2.6rem,6.4vw,5.6rem);text-shadow:0 2px 26px rgba(0,0,0,.5)}
+.poster__name{margin:.5rem 0 .6rem;font-family:var(--disp);font-weight:700;letter-spacing:0;line-height:.92;
+  font-size:clamp(3rem,7vw,6.2rem);text-shadow:0 2px 26px rgba(0,0,0,.5)}
 .poster__line{max-width:36em;color:var(--muted);font-size:clamp(.98rem,1.3vw,1.15rem)}
 .store-link{position:relative;display:inline-flex;align-items:center;gap:.5rem;padding-bottom:.2rem;flex:none;
-  color:var(--ink);font-family:var(--disp);font-size:1rem;font-weight:700;text-decoration:none;white-space:nowrap}
+  color:var(--ink);font-family:var(--disp);font-size:1.25rem;font-weight:600;text-decoration:none;white-space:nowrap}
 .store-link svg{width:.95rem;height:.95rem;flex:none;fill:currentColor}
 .store-link::after{position:absolute;right:0;bottom:0;left:0;height:2px;content:"";background:var(--accent);
   transform:scaleX(0);transform-origin:left center;transition:transform .3s cubic-bezier(.2,1,.3,1)}
@@ -95,36 +94,45 @@ button{font:inherit;color:inherit}
 /* closing */
 .close{min-height:72dvh;display:grid;place-items:center;text-align:center;scroll-snap-align:start;
   padding:5rem clamp(1.25rem,5vw,4rem) 2rem;border-top:1px solid var(--hairline)}
-.close h2{margin:0 0 .6rem;font-family:var(--disp);font-weight:800;font-size:clamp(2.2rem,5vw,4rem);letter-spacing:-.02em}
+.close h2{margin:0 0 .6rem;font-family:var(--disp);font-weight:700;font-size:clamp(2.9rem,6vw,4.8rem);letter-spacing:0}
 .close p{max-width:40em;margin:0 auto 1.8rem;color:var(--muted)}
-.hello-pill{display:inline-flex;align-items:center;gap:.6rem;padding:1rem 1.9rem;border-radius:999px;
-  background:var(--accent);color:var(--bg);font-family:var(--disp);font-size:1.02rem;font-weight:700;text-decoration:none;
+.hello-pill{display:inline-flex;align-items:center;gap:.6rem;padding:1rem 2.1rem;border-radius:999px;
+  background:var(--accent);color:var(--bg);font-family:var(--disp);font-size:1.35rem;font-weight:600;text-decoration:none;
   transition:transform .3s cubic-bezier(.2,1.5,.4,1);box-shadow:0 14px 30px -14px rgba(0,0,0,.6)}
 .hello-pill:hover{transform:translateY(-3px)}
 .hello-pill:active{transform:scale(.98)}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;max-width:44rem;
   margin:2.6rem auto 0;border-top:1px solid var(--hairline);padding-top:1.8rem}
-.facts b{display:block;font-family:var(--disp);font-size:clamp(1.3rem,2.4vw,1.9rem);font-weight:800}
+.facts b{display:block;font-family:var(--disp);font-size:clamp(1.7rem,3vw,2.3rem);font-weight:700}
 .facts span{display:block;margin-top:.3rem;color:var(--faint);font-family:var(--mono);font-size:.66rem;letter-spacing:.06em}
 @media(max-width:700px){.facts{grid-template-columns:repeat(2,1fr);gap:1.3rem}}
-.site-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.9rem;width:100%;
-  max-width:68rem;margin:3rem auto 0;border-top:1px solid var(--hairline);padding:1.4rem clamp(.25rem,1vw,1rem) .5rem}
-.site-footer span{color:var(--faint);font-family:var(--mono);font-size:.72rem}
-.site-footer nav{display:flex;gap:1.4rem}
-.site-footer a{color:var(--muted);font-size:.88rem;text-decoration:none}
-.site-footer a:hover{color:var(--ink);text-decoration:underline}
+.site-footer{position:relative;overflow:hidden;border-top:1px solid var(--hairline);background:var(--surface)}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:2rem;max-width:68rem;margin:0 auto;
+  padding:clamp(2.5rem,6vh,4rem) clamp(1.25rem,5vw,4rem) 1.5rem;text-align:left}
+.foot-brand b{display:block;font-family:var(--disp);font-size:2.1rem;font-weight:700;line-height:1}
+.foot-brand p{margin:.6rem 0 0;max-width:24ch;color:var(--muted);font-size:.92rem}
+.foot-col{display:flex;flex-direction:column;align-items:flex-start;gap:.6rem}
+.foot-col>span{margin-bottom:.35rem;color:var(--faint);font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase}
+.foot-col a{color:var(--muted);font-size:.92rem;text-decoration:none;transition:color .2s}
+.foot-col a:hover{color:var(--accent)}
+.foot-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem;max-width:68rem;margin:0 auto;
+  padding:1rem clamp(1.25rem,5vw,4rem) 0;border-top:1px solid var(--hairline);color:var(--faint);font-family:var(--mono);font-size:.72rem}
+.foot-mark{margin-top:.4rem;transform:translateY(26%);color:rgba(242,118,107,.09);font-family:var(--disp);font-weight:700;
+  font-size:clamp(4.5rem,17vw,15rem);line-height:.8;text-align:center;white-space:nowrap;pointer-events:none;user-select:none}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}}
 
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto;scroll-snap-type:none}
   .poster__bg{inset:0;transform:none!important}
-  .journey-cue,.store-link::after,.hello-pill,.brand .mk,.hero .icons img,.rail button{transition:none}
+  .journey-cue,.store-link::after,.hello-pill,.foot-col a,.hero .icons img,.rail button{transition:none}
+  .brand:hover svg path{animation:none}
 }
 </style>
 </head>
 <body>
 
 <header class="site-nav">
-  <a class="brand" href="#top"><span class="mk">H</span>HEST STUDIOS</a>
+  <a class="brand" href="#top">Hest Studios<svg viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M3 7C32 2 64 9 117 3"/></svg></a>
   <nav>
     <a class="nl" href="#g1" data-en="Games" data-tr="Oyunlar">Games</a>
     <a class="nl" href="#close" data-en="Contact" data-tr="İletişim">Contact</a>
@@ -247,16 +255,37 @@ button{font:inherit;color:inherit}
       <div><b>IST×TOR</b><span data-en="Two cities" data-tr="İki şehir">Two cities</span></div>
       <div><b>1</b><span data-en="Person studio" data-tr="Kişilik stüdyo">Person studio</span></div>
     </div>
-    <footer class="site-footer">
-      <span>© 2026 Hest Studios</span>
-      <nav>
-        <a href="https://x.com/heststudios" target="_blank" rel="noopener">X</a>
-        <a href="privacy.html" data-en="Privacy" data-tr="Gizlilik">Privacy</a>
-        <a href="support.html" data-en="Support" data-tr="Destek">Support</a>
-      </nav>
-    </footer>
   </div>
 </section>
+
+<footer class="site-footer">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <b>Hest Studios</b>
+      <p data-en="Small worlds, built by hand from Istanbul to Torino." data-tr="İstanbul'dan Torino'ya elle kurulan küçük dünyalar.">Small worlds, built by hand from Istanbul to Torino.</p>
+    </div>
+    <nav class="foot-col" aria-label="Site">
+      <span data-en="Explore" data-tr="Keşfet">Explore</span>
+      <a href="#g1" data-en="Games" data-tr="Oyunlar">Games</a>
+      <a href="#close" data-en="Contact" data-tr="İletişim">Contact</a>
+    </nav>
+    <nav class="foot-col" aria-label="Elsewhere">
+      <span data-en="Elsewhere" data-tr="Dışarıda">Elsewhere</span>
+      <a href="https://x.com/heststudios" target="_blank" rel="noopener">X</a>
+      <a href="https://apps.apple.com/developer/id1895625785" target="_blank" rel="noopener">App Store</a>
+    </nav>
+    <nav class="foot-col" aria-label="Legal">
+      <span data-en="Fine print" data-tr="İnce yazı">Fine print</span>
+      <a href="privacy.html" data-en="Privacy" data-tr="Gizlilik">Privacy</a>
+      <a href="support.html" data-en="Support" data-tr="Destek">Support</a>
+    </nav>
+  </div>
+  <div class="foot-meta">
+    <span>© 2026 Hest Studios</span>
+    <span>Istanbul × Torino</span>
+  </div>
+  <div class="foot-mark" aria-hidden="true">Hest Studios</div>
+</footer>
 
 <nav class="rail" aria-label="Sections" id="rail"></nav>
 
