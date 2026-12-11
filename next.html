@@ -4,350 +4,545 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hest Studios — Games with soul</title>
-<meta name="description" content="Hest Studios is a one-person game studio between Istanbul and Torino. Seven games live on the App Store: Route Tycoon, Slash Pop, Idle Ferry Empire, Striker Tycoon, Surge Sudoku, Pocket Caper and Partyo.">
+<meta name="description" content="Hest Studios is a one-person game studio between Istanbul and Torino. Seven games live on the App Store.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0B0B10">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<meta name="theme-color" content="#0F1D2B">
+<link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23FFC531'/%3E%3Ctext x='50' y='70' text-anchor='middle' font-family='Arial Black,Arial' font-size='54' font-weight='900' fill='%230B0B10'%3EH%3C/text%3E%3C/svg%3E">
+<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23F2766B'/%3E%3Ctext x='50' y='72' text-anchor='middle' font-family='Arial Black,Arial' font-size='58' font-weight='900' fill='%230F1D2B'%3EH%3C/text%3E%3C/svg%3E">
 <style>
 :root{
-  --bg:#0B0B10; --ink:#F5F2EC; --dim:rgba(245,242,236,.72); --faint:rgba(245,242,236,.45);
-  --line:rgba(245,242,236,.14); --gold:#FFC531;
-  --disp:'Archivo',system-ui,sans-serif; --lab:'Space Grotesk',monospace;
+  --bg:#0F1D2B; --surface:#16293B; --ink:#F4EFE4;
+  --muted:rgba(244,239,228,.62); --faint:rgba(244,239,228,.38);
+  --hairline:rgba(244,239,228,.14); --accent:#F2766B;
+  --disp:'Cabinet Grotesk',system-ui,sans-serif;
+  --body:'Inter Tight',system-ui,sans-serif;
+  --mono:'JetBrains Mono',monospace;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:var(--disp);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
 img{display:block;max-width:100%}
-::selection{background:var(--gold);color:#0B0B10}
-.lab{font-family:var(--lab);font-size:11.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+button{font:inherit;color:inherit}
+::selection{background:var(--accent);color:var(--bg)}
 
-/* ---------- nav ---------- */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;
-  padding:14px clamp(18px,3.5vw,44px);transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-nav.stuck{background:rgba(11,11,16,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-color:var(--line)}
-.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:16.5px;letter-spacing:.01em}
-.brand .mk{width:31px;height:31px;border-radius:9px;background:var(--gold);color:#0B0B10;display:grid;place-items:center;
-  font-weight:900;font-size:17px;transition:transform .35s cubic-bezier(.2,1.5,.4,1)}
+/* ---------------- nav ---------------- */
+.site-nav{position:fixed;z-index:40;top:0;right:0;left:0;display:flex;align-items:center;justify-content:space-between;
+  padding:1rem clamp(1.25rem,4vw,3rem);pointer-events:none;
+  background:linear-gradient(to bottom,rgba(15,29,43,.8),transparent)}
+.site-nav>*{pointer-events:auto}
+.brand{display:inline-flex;align-items:center;gap:.6rem;color:var(--ink);text-decoration:none;
+  font-family:var(--disp);font-weight:800;font-size:1rem;letter-spacing:.01em}
+.brand .mk{display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:.55rem;
+  background:var(--accent);color:var(--bg);font-size:1.05rem;font-weight:800;
+  transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
 .brand:hover .mk{transform:rotate(-8deg)}
-.navr{display:flex;align-items:center;gap:clamp(14px,2.2vw,26px)}
-.nl{font-weight:600;font-size:14px;color:var(--dim)}
-.nl:hover{color:var(--ink)}
-.lang{display:flex;background:rgba(245,242,236,.1);border-radius:999px;padding:3px;font-family:var(--lab);font-size:11px;font-weight:700}
-.lang button{border:none;background:none;cursor:pointer;padding:4px 10px;border-radius:999px;color:var(--faint);font:inherit;transition:.2s}
-.lang button.act{background:var(--ink);color:#0B0B10}
-@media(max-width:700px){.nl{display:none}}
+.site-nav nav{display:flex;align-items:center;gap:clamp(.9rem,2.2vw,1.8rem)}
+.site-nav nav a{color:var(--muted);font-size:.92rem;font-weight:500;text-decoration:none}
+.site-nav nav a:hover{color:var(--ink)}
+.lang{display:flex;background:rgba(244,239,228,.1);border-radius:999px;padding:3px;font-family:var(--mono);font-size:11px;font-weight:700}
+.lang button{border:0;background:none;cursor:pointer;padding:4px 10px;border-radius:999px;color:var(--faint);transition:.2s}
+.lang button.act{background:var(--ink);color:var(--bg)}
+@media(max-width:700px){.site-nav nav a.nl{display:none}}
 
-/* ---------- hero (Supercell pattern: icons flank the wordmark) ---------- */
-.hero{min-height:92vh;display:grid;place-items:center;position:relative;overflow:hidden;
-  padding:110px clamp(18px,4vw,48px) 60px;text-align:center}
-.hero-ico{position:absolute;border-radius:22%;box-shadow:0 24px 50px -18px rgba(0,0,0,.75);
-  animation:bob 7s ease-in-out infinite;will-change:transform}
-.hero-ico img{width:100%;height:100%;border-radius:22%;object-fit:cover}
-@keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-14px) rotate(var(--r,0deg))}}
-.hi1{width:clamp(74px,9vw,128px);height:clamp(74px,9vw,128px);left:7%;top:24%;--r:-8deg}
-.hi2{width:clamp(58px,7vw,100px);height:clamp(58px,7vw,100px);left:16%;top:58%;--r:6deg;animation-delay:-2s}
-.hi3{width:clamp(50px,6vw,84px);height:clamp(50px,6vw,84px);left:28%;top:36%;--r:-4deg;animation-delay:-4s}
-.hi4{width:clamp(74px,9vw,128px);height:clamp(74px,9vw,128px);right:7%;top:26%;--r:7deg;animation-delay:-1s}
-.hi5{width:clamp(58px,7vw,100px);height:clamp(58px,7vw,100px);right:17%;top:60%;--r:-6deg;animation-delay:-3s}
-.hi6{width:clamp(50px,6vw,84px);height:clamp(50px,6vw,84px);right:8%;top:78%;--r:5deg;animation-delay:-5s}
-.hi7{width:clamp(54px,6.4vw,92px);height:clamp(54px,6.4vw,92px);left:9%;top:79%;--r:-5deg;animation-delay:-6s}
-.hero-in{position:relative;z-index:2;max-width:760px}
-.hero-in .lab{color:var(--gold)}
-h1{font-size:clamp(44px,7.4vw,96px);font-weight:900;letter-spacing:-.03em;line-height:.98;margin:16px 0 18px}
-.hero-sub{color:var(--dim);font-size:clamp(15.5px,1.4vw,18.5px);max-width:33em;margin:0 auto 28px}
-.hero-sub b{color:var(--ink);font-weight:700}
-.cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:15px;font-family:inherit;
-  padding:14px 26px;border-radius:999px;border:none;cursor:pointer;
-  transition:transform .3s cubic-bezier(.2,1.4,.4,1)}
-.btn.gold{background:var(--gold);color:#0B0B10}
-.btn.ghost{background:rgba(245,242,236,.1);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
-.btn:hover{transform:translateY(-2px)}
-.btn:active{transform:scale(.97)}
-.hero-scroll{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:var(--faint);z-index:2}
-@media(max-width:760px){
-  .hi3,.hi6,.hi7{display:none}
-  .hi1{left:3%;top:16%}.hi2{left:6%;top:70%}.hi4{right:3%;top:18%}.hi5{right:6%;top:72%}
-}
+/* ---------------- scroll scrub ---------------- */
+.scrub{position:relative;isolation:isolate;background:var(--bg);color:var(--ink)}
+.scrub__stage{position:sticky;top:0;z-index:0;width:100%;height:100dvh;overflow:hidden;background:var(--bg)}
+.scrub__media,.scrub__layer,.scrub__picture,.scrub__poster,.scrub__video{position:absolute;inset:0;width:100%;height:100%}
+.scrub__media{z-index:0}
+.scrub__layer{margin:0;overflow:hidden;opacity:0;will-change:opacity}
+.scrub__layer:first-child{opacity:1}
+.scrub__poster,.scrub__video{display:block;object-fit:cover;object-position:50% 50%}
+.scrub__poster{z-index:0}
+.scrub__video{z-index:1}
+.scrub__layer[data-video-painted="true"] .scrub__poster{visibility:hidden}
+.scrub__progress{position:absolute;z-index:5;top:0;right:0;left:0;height:2px;background:rgba(244,239,228,.14);pointer-events:none}
+.scrub__progress span{display:block;width:100%;height:100%;background:var(--accent);transform:scaleX(0);transform-origin:left center}
+.scrub__route{position:absolute;z-index:6;bottom:clamp(1rem,3vw,1.8rem);right:clamp(1rem,4vw,4rem);left:clamp(1rem,4vw,4rem);
+  display:flex;justify-content:center;gap:.25rem;pointer-events:auto}
+.scrub__route button{min-height:2.5rem;padding:.55rem .85rem;border:0;background:transparent;cursor:pointer;
+  color:var(--faint);font-family:var(--mono);font-size:.72rem;letter-spacing:.06em}
+.scrub__route button:hover,.scrub__route button[aria-current="step"]{color:var(--ink)}
+.scrub__route button[aria-current="step"]{text-decoration:underline;text-decoration-color:var(--accent);
+  text-decoration-thickness:.15em;text-underline-offset:.35em}
+.scrub__route button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.scrub__story{position:relative;z-index:3;margin-top:-100dvh;pointer-events:none}
+.chapter{position:relative}
+.chapter__pin{position:sticky;top:0;display:flex;align-items:center;min-height:100dvh;
+  padding:clamp(5rem,9vw,8rem) clamp(1.25rem,6vw,6rem);pointer-events:none}
+.chapter[data-align="right"] .chapter__pin{justify-content:flex-end}
+.chapter__copy{position:relative;width:min(40rem,48vw);pointer-events:auto}
+.chapter__copy::before{position:absolute;z-index:-1;inset:-3rem -5rem;content:"";pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(15,29,43,.88) 0%,rgba(15,29,43,.58) 52%,transparent 76%)}
+.chapter__kicker{max-width:34ch;margin:0 0 1rem;color:var(--accent);font-family:var(--mono);
+  font-size:.8rem;font-weight:500;letter-spacing:.04em}
+.chapter__title{max-width:13ch;margin:0;color:var(--ink);font-family:var(--disp);
+  font-size:clamp(2.75rem,6vw,6.25rem);font-weight:800;line-height:.98;letter-spacing:-.02em;text-wrap:balance}
+.chapter__body{max-width:42ch;margin:1.5rem 0 0;color:var(--muted);font-size:clamp(1rem,1.35vw,1.2rem);line-height:1.55}
+.chapter__actions{display:flex;flex-wrap:wrap;align-items:center;gap:1.1rem;margin-top:2rem}
 
-/* ---------- game worlds (SYBO pattern: full-bleed art sections) ---------- */
-.world{position:relative;min-height:70vh;display:grid;align-items:center;overflow:hidden;
-  border-top:1px solid rgba(0,0,0,.4)}
-.wbg{position:absolute;inset:-6%;background-size:cover;background-position:center 30%;
-  filter:blur(64px) saturate(1.25);transform:scale(1.25);z-index:0}
-.wscrim{position:absolute;inset:0;background:rgba(11,11,16,.58);z-index:1}
-.win{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;
-  max-width:760px;margin:0 auto;width:100%;
-  padding:clamp(56px,9vh,96px) clamp(20px,4vw,48px)}
-.wnum{font-family:var(--lab);font-size:12px;font-weight:700;letter-spacing:.2em;color:var(--gold)}
-.wname{display:flex;flex-direction:column;align-items:center;gap:20px;margin:18px 0 12px}
-.wname img{width:clamp(92px,10vw,136px);border-radius:22%;box-shadow:0 22px 44px -16px rgba(0,0,0,.75);
-  transition:transform .45s cubic-bezier(.2,1.4,.4,1)}
-.world:hover .wname img{transform:translateY(-6px) scale(1.03)}
-.wname h2{font-size:clamp(34px,5vw,64px);font-weight:900;letter-spacing:-.03em;line-height:1;
-  text-shadow:0 2px 24px rgba(0,0,0,.45)}
-.wtag{font-family:var(--lab);font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);display:block;margin-top:6px}
-.wdesc{color:var(--dim);font-size:clamp(15.5px,1.4vw,18px);max-width:28em;margin:0 auto 26px;
-  text-shadow:0 1px 12px rgba(0,0,0,.4)}
-.store{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#0B0B10;
-  font-weight:800;font-size:15px;padding:14px 24px;border-radius:999px;
-  transition:transform .3s cubic-bezier(.2,1.4,.4,1)}
-.store:hover{transform:translateY(-2px) scale(1.02)}
-.store svg{width:16px;height:16px;flex:none}
+/* CTA garments */
+.journey-cue{display:inline-flex;align-items:center;gap:.55rem;padding:.85rem 1.5rem;border:1px solid var(--hairline);
+  border-radius:999px;color:var(--ink);font-family:var(--disp);font-size:.95rem;font-weight:700;text-decoration:none;
+  transition:background .3s,border-color .3s,color .3s,transform .2s}
+.journey-cue:hover{border-color:var(--accent);background:var(--accent);color:var(--bg)}
+.journey-cue:active{transform:translateY(2px)}
+.store-link{position:relative;display:inline-flex;align-items:center;gap:.5rem;padding-bottom:.2rem;
+  color:var(--ink);font-family:var(--disp);font-size:.98rem;font-weight:700;text-decoration:none}
+.store-link svg{width:.95rem;height:.95rem;flex:none;fill:currentColor}
+.store-link::after{position:absolute;right:0;bottom:0;left:0;height:2px;content:"";background:var(--accent);
+  transform:scaleX(0);transform-origin:left center;transition:transform .3s cubic-bezier(.2,1,.3,1)}
+.store-link:hover::after{transform:scaleX(1)}
+
 @media(max-width:860px){
-  .world{min-height:auto}
+  .scrub__route{right:max(.75rem,env(safe-area-inset-right));left:max(.75rem,env(safe-area-inset-left));
+    justify-content:flex-start;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+  .scrub__route button{flex:0 0 auto}
+  .chapter__pin,.chapter[data-align="right"] .chapter__pin{align-items:flex-end;justify-content:flex-start;
+    padding:6.5rem max(1.25rem,env(safe-area-inset-right)) calc(4.5rem + env(safe-area-inset-bottom)) max(1.25rem,env(safe-area-inset-left))}
+  .chapter__copy{width:min(100%,36rem)}
+  .chapter__copy::before{inset:-3rem -2rem;
+    background:linear-gradient(to top,var(--bg) 0%,rgba(15,29,43,.82) 58%,transparent 100%)}
+  .chapter__title{max-width:14ch;font-size:clamp(2.3rem,11vw,4.5rem)}
 }
 
-/* ---------- next up ---------- */
-.next{padding:clamp(40px,7vh,70px) clamp(20px,4vw,48px);text-align:center;border-top:1px solid var(--line)}
-.next .lab{color:var(--faint)}
-.next-row{display:flex;gap:clamp(16px,4vw,44px);justify-content:center;align-items:baseline;flex-wrap:wrap;margin-top:14px}
-.next-row b{font-weight:900;font-size:clamp(18px,2.4vw,28px);letter-spacing:-.01em;color:var(--dim)}
-.next-row .lab{color:var(--gold)}
+/* ---------------- all games ---------------- */
+.all-games{padding:clamp(4.5rem,9vh,7.5rem) clamp(1.25rem,5vw,4rem);max-width:68rem;margin:0 auto}
+.all-games h2{margin:0;font-family:var(--disp);font-size:clamp(2rem,4.4vw,3.4rem);font-weight:800;letter-spacing:-.02em}
+.all-games>p{margin:.5rem 0 clamp(1.8rem,4vh,3rem);color:var(--muted)}
+.game-row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(.9rem,2.4vw,1.6rem);
+  padding:1.1rem clamp(.4rem,1.4vw,1rem);border-top:1px solid var(--hairline);color:var(--ink);text-decoration:none;transition:background .25s}
+.game-row:last-of-type{border-bottom:1px solid var(--hairline)}
+.game-row:hover{background:rgba(22,41,59,.72)}
+.game-row img{width:clamp(2.9rem,4.6vw,3.6rem);height:clamp(2.9rem,4.6vw,3.6rem);border-radius:24%;
+  box-shadow:0 10px 22px -10px rgba(0,0,0,.6)}
+.game-row b{display:block;font-family:var(--disp);font-size:clamp(1.15rem,2.2vw,1.5rem);font-weight:700;letter-spacing:-.01em}
+.game-row i{display:block;margin-top:.15rem;color:var(--muted);font-size:.92rem;font-style:normal}
+.game-row em{display:inline-flex;align-items:center;gap:.45rem;color:var(--faint);font-family:var(--mono);
+  font-size:.75rem;font-style:normal;letter-spacing:.05em;white-space:nowrap}
+.game-row em .arr{display:inline-block;transition:transform .3s cubic-bezier(.2,1,.3,1)}
+.game-row:hover em{color:var(--accent)}
+.game-row:hover em .arr{transform:translateX(4px)}
+@media(max-width:700px){.game-row em .lbl{display:none}}
 
-/* ---------- studio ---------- */
-.studio{padding:clamp(70px,11vh,130px) clamp(20px,4vw,48px);border-top:1px solid var(--line);text-align:center}
-.studio .lab{color:var(--gold)}
-.manif{font-size:clamp(26px,4vw,50px);font-weight:900;letter-spacing:-.025em;line-height:1.1;
-  max-width:19ch;margin:18px auto 14px}
-.manif em{font-style:normal;color:var(--gold)}
-.studio-sub{color:var(--dim);font-size:clamp(14.5px,1.3vw,16.5px);max-width:42em;margin:0 auto}
-.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:860px;
-  margin:clamp(34px,6vh,54px) auto 0;border-top:1px solid var(--line);padding-top:clamp(24px,4vh,36px)}
-.facts .n{font-size:clamp(24px,3vw,38px);font-weight:900}
-.facts .l{font-family:var(--lab);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:5px}
-@media(max-width:700px){.facts{grid-template-columns:repeat(2,1fr);gap:22px}}
+/* ---------------- studio ---------------- */
+.studio{border-top:1px solid var(--hairline);padding:clamp(4.5rem,10vh,8rem) clamp(1.25rem,5vw,4rem)}
+.studio>div{max-width:56rem;margin:0 auto;text-align:center}
+.studio blockquote{margin:0;font-family:var(--disp);font-size:clamp(1.7rem,3.8vw,3rem);font-weight:800;
+  letter-spacing:-.015em;line-height:1.12}
+.studio blockquote em{color:var(--accent);font-style:normal}
+.studio blockquote+p{max-width:44em;margin:1.4rem auto 0;color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;max-width:46rem;
+  margin:clamp(2.2rem,5vh,3.4rem) auto 0;border-top:1px solid var(--hairline);padding-top:clamp(1.6rem,3.5vh,2.4rem)}
+.facts b{display:block;font-family:var(--disp);font-size:clamp(1.4rem,2.6vw,2rem);font-weight:800}
+.facts span{display:block;margin-top:.3rem;color:var(--faint);font-family:var(--mono);font-size:.68rem;letter-spacing:.06em}
+@media(max-width:700px){.facts{grid-template-columns:repeat(2,1fr);gap:1.4rem}}
 
-/* ---------- contact / footer ---------- */
-.say{padding:clamp(60px,9vh,110px) clamp(20px,4vw,48px) 36px;text-align:center;border-top:1px solid var(--line)}
-.say h2{font-size:clamp(36px,6vw,76px);font-weight:900;letter-spacing:-.03em;line-height:1}
-.say .mail{display:inline-block;margin-top:16px;font-weight:700;font-size:clamp(16px,2vw,24px);
-  color:var(--gold);border-bottom:2px solid var(--gold);padding-bottom:2px}
-.say .mail:hover{color:var(--ink);border-color:var(--ink)}
-footer{max-width:1180px;margin:60px auto 0;padding:24px clamp(20px,4vw,48px) 36px;border-top:1px solid var(--line);
-  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-footer .cop{font-family:var(--lab);font-size:12px;color:var(--faint)}
-footer .fl{display:flex;gap:22px;font-size:14px;color:var(--dim)}
-footer .fl a:hover{color:var(--ink)}
+/* ---------------- hello + footer ---------------- */
+.hello{border-top:1px solid var(--hairline);padding:clamp(4.5rem,9vh,7rem) clamp(1.25rem,5vw,4rem) 2.5rem;text-align:center}
+.hello h2{margin:0;font-family:var(--disp);font-size:clamp(2.4rem,5.6vw,4.6rem);font-weight:800;letter-spacing:-.02em}
+.hello p{margin:.8rem auto 1.8rem;max-width:34em;color:var(--muted)}
+.hello-pill{display:inline-flex;align-items:center;gap:.6rem;padding:1rem 1.9rem;border-radius:999px;
+  background:var(--accent);color:var(--bg);font-family:var(--disp);font-size:1.02rem;font-weight:700;text-decoration:none;
+  transition:transform .3s cubic-bezier(.2,1.5,.4,1);box-shadow:0 14px 30px -14px rgba(0,0,0,.6)}
+.hello-pill:hover{transform:translateY(-3px)}
+.hello-pill:active{transform:scale(.98)}
+.site-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.9rem;
+  max-width:68rem;margin:3.5rem auto 0;border-top:1px solid var(--hairline);padding:1.5rem clamp(.25rem,1vw,1rem) .5rem}
+.site-footer span{color:var(--faint);font-family:var(--mono);font-size:.72rem}
+.site-footer nav{display:flex;gap:1.4rem}
+.site-footer a{color:var(--muted);font-size:.88rem;text-decoration:none}
+.site-footer a:hover{color:var(--ink);text-decoration:underline}
 
-/* ---------- reveal ---------- */
-.rv{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,1,.3,1),transform .7s cubic-bezier(.2,1,.3,1)}
-.rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){
-  .rv{opacity:1;transform:none;transition:none}
-  .hero-ico{animation:none}
-  .wname img,.btn,.store{transition:none}
+  html{scroll-behavior:auto}
+  .chapter{min-height:100dvh!important}
+  .journey-cue,.store-link::after,.game-row,.game-row em .arr,.hello-pill,.brand .mk{transition:none}
 }
 </style>
 </head>
 <body>
 
-<nav>
-  <a class="brand" href="#top"><span class="mk">H</span>HEST STUDIOS</a>
-  <div class="navr">
-    <a class="nl" href="#games" data-en="Games" data-tr="Oyunlar">Games</a>
+<header class="site-nav">
+  <a class="brand" href="#workbench"><span class="mk">H</span>HEST STUDIOS</a>
+  <nav>
+    <a class="nl" href="#all-games" data-en="Games" data-tr="Oyunlar">Games</a>
     <a class="nl" href="#studio" data-en="Studio" data-tr="Stüdyo">Studio</a>
-    <a class="nl" href="#say" data-en="Contact" data-tr="İletişim">Contact</a>
-    <div class="lang"><button data-l="en" class="act">EN</button><button data-l="tr">TR</button></div>
-  </div>
-</nav>
-
-<span id="top"></span>
-<header class="hero">
-  <span class="hero-ico hi1"><img src="assets/rt-icon.jpg" alt="Route Tycoon"></span>
-  <span class="hero-ico hi2"><img src="assets/ife-icon.jpg" alt="Idle Ferry Empire"></span>
-  <span class="hero-ico hi3"><img src="assets/sud-icon.jpg" alt="Surge Sudoku"></span>
-  <span class="hero-ico hi4"><img src="assets/str-icon.jpg" alt="Striker Tycoon"></span>
-  <span class="hero-ico hi5"><img src="assets/sp-icon.jpg" alt="Slash Pop"></span>
-  <span class="hero-ico hi6"><img src="assets/pc-icon.jpg" alt="Pocket Caper"></span>
-  <span class="hero-ico hi7"><img src="assets/pty-icon.jpg" alt="Partyo"></span>
-  <div class="hero-in">
-    <span class="lab" data-en="Independent game studio — Istanbul × Torino" data-tr="Bağımsız oyun stüdyosu — İstanbul × Torino">Independent game studio — Istanbul × Torino</span>
-    <h1 data-en="Games with soul." data-tr="Ruhu olan oyunlar.">Games with soul.</h1>
-    <p class="hero-sub" data-en="Tycoons, party nights, puzzle heists — &lt;b&gt;seven games live on the App Store&lt;/b&gt;, all designed, built and shipped by one person." data-tr="Tycoon'lar, parti geceleri, soygun bulmacaları — &lt;b&gt;App Store'da yedi oyun yayında&lt;/b&gt;, hepsi tek kişi tarafından tasarlanıp yayınlandı.">Tycoons, party nights, puzzle heists — <b>seven games live on the App Store</b>, all designed, built and shipped by one person.</p>
-    <div class="cta-row">
-      <a class="btn gold" href="#games" data-en="Explore the games" data-tr="Oyunları keşfet">Explore the games</a>
-      <a class="btn ghost" href="#say" data-en="Say hello" data-tr="Merhaba de">Say hello</a>
-    </div>
-  </div>
-  <span class="hero-scroll lab" data-en="Scroll ↓" data-tr="Kaydır ↓">Scroll ↓</span>
+    <a class="nl" href="#hello" data-en="Contact" data-tr="İletişim">Contact</a>
+    <span class="lang"><button data-l="en" class="act">EN</button><button data-l="tr">TR</button></span>
+  </nav>
 </header>
 
-<main id="games">
-
-<section class="world" id="g-rt">
-  <div class="wbg" style="background-image:url('assets/rt-s1.jpg')"></div>
-  <div class="wscrim"></div>
-  <div class="win">
-    <div class="rv">
-      <span class="wnum" data-en="01 / IDLE BUS TYCOON" data-tr="01 / IDLE DOLMUŞ OYUNU">01 / IDLE BUS TYCOON</span>
-      <div class="wname"><img src="assets/rt-icon.jpg" alt=""><h2>Route Tycoon</h2></div>
-      <p class="wdesc" data-en="Istanbul's legendary minibuses — run them, own them. Your empire earns while you sleep." data-tr="İstanbul'un efsane dolmuşları — işlet, sahip ol. İmparatorluğun sen uyurken kazanır.">Istanbul's legendary minibuses — run them, own them. Your empire earns while you sleep.</p>
-      <a class="store" href="https://apps.apple.com/app/id6768652958" target="_blank" rel="noopener"><svg viewBox="0 0 384 512" fill="currentColor"><path d="M318.7 268c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.6zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span data-en="Download on the App Store" data-tr="App Store'dan indir">Download on the App Store</span></a>
+<section class="scrub" id="scrub">
+  <div class="scrub__stage">
+    <div class="scrub__media" aria-hidden="true">
+      <figure class="scrub__layer" data-layer><picture class="scrub__picture"><source media="(hover: none) and (pointer: coarse), (max-width: 860px)" srcset="assets/film/ch1-m-poster.jpg"><img class="scrub__poster" src="assets/film/ch1-poster.jpg" alt="" fetchpriority="high"></picture></figure>
+      <figure class="scrub__layer" data-layer><picture class="scrub__picture"><source media="(hover: none) and (pointer: coarse), (max-width: 860px)" srcset="assets/film/ch2-m-poster.jpg"><img class="scrub__poster" src="assets/film/ch2-poster.jpg" alt="" loading="lazy" decoding="async"></picture></figure>
+      <figure class="scrub__layer" data-layer><picture class="scrub__picture"><source media="(hover: none) and (pointer: coarse), (max-width: 860px)" srcset="assets/film/ch3-m-poster.jpg"><img class="scrub__poster" src="assets/film/ch3-poster.jpg" alt="" loading="lazy" decoding="async"></picture></figure>
+      <figure class="scrub__layer" data-layer><picture class="scrub__picture"><source media="(hover: none) and (pointer: coarse), (max-width: 860px)" srcset="assets/film/ch4-m-poster.jpg"><img class="scrub__poster" src="assets/film/ch4-poster.jpg" alt="" loading="lazy" decoding="async"></picture></figure>
+      <figure class="scrub__layer" data-layer><picture class="scrub__picture"><source media="(hover: none) and (pointer: coarse), (max-width: 860px)" srcset="assets/film/ch5-m-poster.jpg"><img class="scrub__poster" src="assets/film/ch5-poster.jpg" alt="" loading="lazy" decoding="async"></picture></figure>
+      <figure class="scrub__layer" data-layer><picture class="scrub__picture"><source media="(hover: none) and (pointer: coarse), (max-width: 860px)" srcset="assets/film/ch6-m-poster.jpg"><img class="scrub__poster" src="assets/film/ch6-poster.jpg" alt="" loading="lazy" decoding="async"></picture></figure>
     </div>
+    <div class="scrub__progress" aria-hidden="true"><span id="progress"></span></div>
+    <nav class="scrub__route" aria-label="Chapters">
+      <button type="button" data-jump="0" data-en="Studio" data-tr="Stüdyo">Studio</button>
+      <button type="button" data-jump="1">Route Tycoon</button>
+      <button type="button" data-jump="2" data-en="Idle Ferry" data-tr="Vapur">Idle Ferry</button>
+      <button type="button" data-jump="3">Striker</button>
+      <button type="button" data-jump="4" data-en="Puzzles" data-tr="Bulmacalar">Puzzles</button>
+      <button type="button" data-jump="5">Partyo</button>
+    </nav>
+  </div>
+
+  <div class="scrub__story">
+    <article class="chapter" id="workbench" data-band data-align="left" style="min-height:130dvh">
+      <div class="chapter__pin"><div class="chapter__copy">
+        <p class="chapter__kicker" data-en="One person game studio, Istanbul × Torino" data-tr="Tek kişilik oyun stüdyosu, İstanbul × Torino">One person game studio, Istanbul × Torino</p>
+        <h1 class="chapter__title" data-en="Games with soul." data-tr="Ruhu olan oyunlar.">Games with soul.</h1>
+        <p class="chapter__body" data-en="Small worlds built by hand from one desk: design, code, art and shipping. Seven games live on the App Store." data-tr="Tek masadan elle kurulan küçük dünyalar: tasarım, kod, çizim ve yayın. App Store'da yedi oyun yayında.">Small worlds built by hand from one desk: design, code, art and shipping. Seven games live on the App Store.</p>
+        <div class="chapter__actions"><a class="journey-cue" href="#street" data-en="Browse the games" data-tr="Oyunlara göz at">Browse the games</a></div>
+      </div></div>
+    </article>
+
+    <article class="chapter" id="street" data-band data-align="right" style="min-height:140dvh">
+      <div class="chapter__pin"><div class="chapter__copy">
+        <h2 class="chapter__title">Route Tycoon</h2>
+        <p class="chapter__body" data-en="Istanbul's legendary minibuses, run and owned from one seat. Five cities, forty routes, an empire that earns while you sleep." data-tr="İstanbul'un efsane dolmuşları, tek koltuktan işletilir ve sahiplenilir. Beş şehir, kırk hat, sen uyurken kazanan bir imparatorluk.">Istanbul's legendary minibuses, run and owned from one seat. Five cities, forty routes, an empire that earns while you sleep.</p>
+        <div class="chapter__actions"><a class="store-link" href="https://apps.apple.com/app/id6768652958" target="_blank" rel="noopener"><svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.6zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>App Store</a></div>
+      </div></div>
+    </article>
+
+    <article class="chapter" id="harbor" data-band data-align="left" style="min-height:140dvh">
+      <div class="chapter__pin"><div class="chapter__copy">
+        <h2 class="chapter__title">Idle Ferry Empire</h2>
+        <p class="chapter__body" data-en="Build a ferry fleet from the Bosphorus to Sydney, catch the golden passengers and ride out the storms." data-tr="Boğaz'dan Sydney'e bir vapur filosu kur, altın yolcuları yakala, fırtınaları atlat.">Build a ferry fleet from the Bosphorus to Sydney, catch the golden passengers and ride out the storms.</p>
+        <div class="chapter__actions"><a class="store-link" href="https://apps.apple.com/app/id6779775282" target="_blank" rel="noopener"><svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.6zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>App Store</a></div>
+      </div></div>
+    </article>
+
+    <article class="chapter" id="pitch" data-band data-align="right" style="min-height:140dvh">
+      <div class="chapter__pin"><div class="chapter__copy">
+        <h2 class="chapter__title">Striker Tycoon</h2>
+        <p class="chapter__body" data-en="Your club, your academy, your penalties. A football empire built one goal at a time." data-tr="Kulübün, akademin, penaltıların. Gol gol kurulan bir futbol imparatorluğu.">Your club, your academy, your penalties. A football empire built one goal at a time.</p>
+        <div class="chapter__actions"><a class="store-link" href="https://apps.apple.com/app/id6789788348" target="_blank" rel="noopener"><svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.6zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>App Store</a></div>
+      </div></div>
+    </article>
+
+    <article class="chapter" id="quiet" data-band data-align="left" style="min-height:140dvh">
+      <div class="chapter__pin"><div class="chapter__copy">
+        <h2 class="chapter__title" data-en="Puzzles after dark" data-tr="Gece bulmacaları">Puzzles after dark</h2>
+        <p class="chapter__body" data-en="Surge Sudoku races live opponents on the same board. Pocket Caper steers two tiny thieves across museum rooftops." data-tr="Surge Sudoku aynı tahtada canlı rakiplerle yarıştırır. Pocket Caper iki minik hırsızı müze çatılarında gezdirir.">Surge Sudoku races live opponents on the same board. Pocket Caper steers two tiny thieves across museum rooftops.</p>
+        <div class="chapter__actions">
+          <a class="store-link" href="https://apps.apple.com/app/id6785522734" target="_blank" rel="noopener"><svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.6zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>Surge Sudoku</a>
+          <a class="store-link" href="https://apps.apple.com/app/id6816392272" target="_blank" rel="noopener"><svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.6zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>Pocket Caper</a>
+        </div>
+      </div></div>
+    </article>
+
+    <article class="chapter" id="city" data-band data-align="right" style="min-height:150dvh">
+      <div class="chapter__pin"><div class="chapter__copy">
+        <h2 class="chapter__title">Partyo</h2>
+        <p class="chapter__body" data-en="Eight party games on one phone: guess on your forehead, dodge forbidden words, find the mole, survive the vampires." data-tr="Tek telefonda sekiz parti oyunu: alnında tahmin et, yasaklı kelimelerden kaç, köstebeği bul, vampirleri atlat.">Eight party games on one phone: guess on your forehead, dodge forbidden words, find the mole, survive the vampires.</p>
+        <div class="chapter__actions"><a class="store-link" href="https://apps.apple.com/app/id6829203091" target="_blank" rel="noopener"><svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.6zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>App Store</a></div>
+      </div></div>
+    </article>
   </div>
 </section>
 
-<section class="world" id="g-sp">
-  <div class="wbg" style="background-image:url('assets/sp-s2.jpg')"></div>
-  <div class="wscrim"></div>
-  <div class="win">
-    <div class="rv">
-      <span class="wnum" data-en="02 / HYPER-CASUAL ARCADE" data-tr="02 / HYPER-CASUAL ARCADE">02 / HYPER-CASUAL ARCADE</span>
-      <div class="wname"><img src="assets/sp-icon.jpg" alt=""><h2>Slash Pop</h2></div>
-      <p class="wdesc" data-en="Slice the right colors, miss once, start over. The fastest 30 seconds on your phone." data-tr="Doğru renkleri kes, bir kez ıskala, baştan başla. Telefonundaki en hızlı 30 saniye.">Slice the right colors, miss once, start over. The fastest 30 seconds on your phone.</p>
-      <a class="store" href="https://apps.apple.com/app/id6764071900" target="_blank" rel="noopener"><svg viewBox="0 0 384 512" fill="currentColor"><path d="M318.7 268c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.6zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span data-en="Download on the App Store" data-tr="App Store'dan indir">Download on the App Store</span></a>
-    </div>
-  </div>
-</section>
-
-<section class="world" id="g-ife">
-  <div class="wbg" style="background-image:url('assets/ife-s1.jpg')"></div>
-  <div class="wscrim"></div>
-  <div class="win">
-    <div class="rv">
-      <span class="wnum" data-en="03 / IDLE FERRY TYCOON" data-tr="03 / IDLE VAPUR OYUNU">03 / IDLE FERRY TYCOON</span>
-      <div class="wname"><img src="assets/ife-icon.jpg" alt=""><h2>Idle Ferry Empire</h2></div>
-      <p class="wdesc" data-en="Ferries from the Bosphorus to Sydney — build a fleet, catch the VIPs, ride out the storms." data-tr="Boğaz'dan Sydney'e vapurlar — filo kur, VIP'leri yakala, fırtınaları atlat.">Ferries from the Bosphorus to Sydney — build a fleet, catch the VIPs, ride out the storms.</p>
-      <a class="store" href="https://apps.apple.com/app/id6779775282" target="_blank" rel="noopener"><svg viewBox="0 0 384 512" fill="currentColor"><path d="M318.7 268c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.6zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span data-en="Download on the App Store" data-tr="App Store'dan indir">Download on the App Store</span></a>
-    </div>
-  </div>
-</section>
-
-<section class="world" id="g-str">
-  <div class="wbg" style="background-image:url('assets/str-s1.jpg')"></div>
-  <div class="wscrim"></div>
-  <div class="win">
-    <div class="rv">
-      <span class="wnum" data-en="04 / FOOTBALL TYCOON" data-tr="04 / FUTBOL TYCOON">04 / FOOTBALL TYCOON</span>
-      <div class="wname"><img src="assets/str-icon.jpg" alt=""><h2>Striker Tycoon</h2></div>
-      <p class="wdesc" data-en="Your club, your academy, your penalties — build a football empire one goal at a time." data-tr="Kulübün, akademin, penaltıların — futbol imparatorluğunu gol gol inşa et.">Your club, your academy, your penalties — build a football empire one goal at a time.</p>
-      <a class="store" href="https://apps.apple.com/app/id6789788348" target="_blank" rel="noopener"><svg viewBox="0 0 384 512" fill="currentColor"><path d="M318.7 268c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.6zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span data-en="Download on the App Store" data-tr="App Store'dan indir">Download on the App Store</span></a>
-    </div>
-  </div>
-</section>
-
-<section class="world" id="g-sud">
-  <div class="wbg" style="background-image:url('assets/sud-s1.jpg')"></div>
-  <div class="wscrim"></div>
-  <div class="win">
-    <div class="rv">
-      <span class="wnum" data-en="05 / CLASSIC SUDOKU + LIVE RACES" data-tr="05 / KLASİK SUDOKU + CANLI YARIŞ">05 / CLASSIC SUDOKU + LIVE RACES</span>
-      <div class="wname"><img src="assets/sud-icon.jpg" alt=""><h2>Surge Sudoku</h2></div>
-      <p class="wdesc" data-en="Pure sudoku, perfected — then race the same board live against real opponents." data-tr="Saf sudoku, kusursuz hali — üstüne aynı tahtada gerçek rakiplere karşı canlı yarış.">Pure sudoku, perfected — then race the same board live against real opponents.</p>
-      <a class="store" href="https://apps.apple.com/app/id6785522734" target="_blank" rel="noopener"><svg viewBox="0 0 384 512" fill="currentColor"><path d="M318.7 268c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.6zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span data-en="Download on the App Store" data-tr="App Store'dan indir">Download on the App Store</span></a>
-    </div>
-  </div>
-</section>
-
-<section class="world" id="g-pc">
-  <div class="wbg" style="background-image:url('assets/pc-s1.jpg')"></div>
-  <div class="wscrim"></div>
-  <div class="win">
-    <div class="rv">
-      <span class="wnum" data-en="06 / HEIST PUZZLE" data-tr="06 / SOYGUN BULMACASI">06 / HEIST PUZZLE</span>
-      <div class="wname"><img src="assets/pc-icon.jpg" alt=""><h2>Pocket Caper</h2></div>
-      <p class="wdesc" data-en="Two thieves, one plan — plot both routes, slip past the guards and vanish with the diamond." data-tr="İki hırsız, tek plan — iki rotayı da kur, nöbetçilerden sıyrıl, elmasla birlikte sırra kadem bas.">Two thieves, one plan — plot both routes, slip past the guards and vanish with the diamond.</p>
-      <a class="store" href="https://apps.apple.com/app/id6816392272" target="_blank" rel="noopener"><svg viewBox="0 0 384 512" fill="currentColor"><path d="M318.7 268c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.6zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span data-en="Download on the App Store" data-tr="App Store'dan indir">Download on the App Store</span></a>
-    </div>
-  </div>
-</section>
-
-<section class="world" id="g-pty">
-  <div class="wbg" style="background-image:url('assets/pty-s1.jpg')"></div>
-  <div class="wscrim"></div>
-  <div class="win">
-    <div class="rv">
-      <span class="wnum" data-en="07 / PARTY GAMES · ONE PHONE" data-tr="07 / PARTİ OYUNLARI · TEK TELEFON">07 / PARTY GAMES · ONE PHONE</span>
-      <div class="wname"><img src="assets/pty-icon.jpg" alt=""><h2>Partyo</h2></div>
-      <p class="wdesc" data-en="Eight party games on one phone — guess on your forehead, dodge forbidden words, find the mole, survive the vampires." data-tr="Tek telefonda sekiz parti oyunu — alnında tahmin et, yasaklı kelimelere yakalanma, köstebeği bul, vampir gecesini atlat.">Eight party games on one phone — guess on your forehead, dodge forbidden words, find the mole, survive the vampires.</p>
-      <a class="store" href="https://apps.apple.com/app/id6829203091" target="_blank" rel="noopener"><svg viewBox="0 0 384 512" fill="currentColor"><path d="M318.7 268c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.6zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span data-en="Download on the App Store" data-tr="App Store'dan indir">Download on the App Store</span></a>
-    </div>
-  </div>
-</section>
-
-<section class="next">
-  <span class="lab" data-en="Next from the studio" data-tr="Stüdyodan sırada">Next from the studio</span>
-  <div class="next-row rv">
-    <b>Last Clearance</b>
-    <span class="lab" data-en="In development" data-tr="Geliştirmede">In development</span>
-  </div>
+<section class="all-games" id="all-games">
+  <h2 data-en="All seven games" data-tr="Yedi oyunun hepsi">All seven games</h2>
+  <p data-en="Every one designed, coded and shipped by the same pair of hands." data-tr="Hepsi aynı ellerden tasarlandı, yazıldı ve yayınlandı.">Every one designed, coded and shipped by the same pair of hands.</p>
+  <a class="game-row" href="https://apps.apple.com/app/id6768652958" target="_blank" rel="noopener">
+    <img src="assets/rt-icon.jpg" alt="" width="58" height="58" loading="lazy">
+    <span><b>Route Tycoon</b><i data-en="Idle bus tycoon on Istanbul's legendary minibus lines." data-tr="İstanbul'un efsane dolmuş hatlarında idle tycoon.">Idle bus tycoon on Istanbul's legendary minibus lines.</i></span>
+    <em><span class="lbl">App Store</span><span class="arr">→</span></em>
+  </a>
+  <a class="game-row" href="https://apps.apple.com/app/id6764071900" target="_blank" rel="noopener">
+    <img src="assets/sp-icon.jpg" alt="" width="58" height="58" loading="lazy">
+    <span><b>Slash Pop</b><i data-en="Hyper casual arcade: slice the right colors in thirty seconds." data-tr="Hyper casual arcade: doğru renkleri otuz saniyede kes.">Hyper casual arcade: slice the right colors in thirty seconds.</i></span>
+    <em><span class="lbl">App Store</span><span class="arr">→</span></em>
+  </a>
+  <a class="game-row" href="https://apps.apple.com/app/id6779775282" target="_blank" rel="noopener">
+    <img src="assets/ife-icon.jpg" alt="" width="58" height="58" loading="lazy">
+    <span><b>Idle Ferry Empire</b><i data-en="Idle ferry tycoon from the Bosphorus to Sydney." data-tr="Boğaz'dan Sydney'e idle vapur tycoon'u.">Idle ferry tycoon from the Bosphorus to Sydney.</i></span>
+    <em><span class="lbl">App Store</span><span class="arr">→</span></em>
+  </a>
+  <a class="game-row" href="https://apps.apple.com/app/id6789788348" target="_blank" rel="noopener">
+    <img src="assets/str-icon.jpg" alt="" width="58" height="58" loading="lazy">
+    <span><b>Striker Tycoon</b><i data-en="Football tycoon: your club, your academy, your penalties." data-tr="Futbol tycoon: kulübün, akademin, penaltıların.">Football tycoon: your club, your academy, your penalties.</i></span>
+    <em><span class="lbl">App Store</span><span class="arr">→</span></em>
+  </a>
+  <a class="game-row" href="https://apps.apple.com/app/id6785522734" target="_blank" rel="noopener">
+    <img src="assets/sud-icon.jpg" alt="" width="58" height="58" loading="lazy">
+    <span><b>Surge Sudoku</b><i data-en="Classic sudoku plus live races against real opponents." data-tr="Klasik sudoku, üstüne gerçek rakiplerle canlı yarış.">Classic sudoku plus live races against real opponents.</i></span>
+    <em><span class="lbl">App Store</span><span class="arr">→</span></em>
+  </a>
+  <a class="game-row" href="https://apps.apple.com/app/id6816392272" target="_blank" rel="noopener">
+    <img src="assets/pc-icon.jpg" alt="" width="58" height="58" loading="lazy">
+    <span><b>Pocket Caper</b><i data-en="Heist puzzle: two thieves, one plan, one diamond." data-tr="Soygun bulmacası: iki hırsız, tek plan, tek elmas.">Heist puzzle: two thieves, one plan, one diamond.</i></span>
+    <em><span class="lbl">App Store</span><span class="arr">→</span></em>
+  </a>
+  <a class="game-row" href="https://apps.apple.com/app/id6829203091" target="_blank" rel="noopener">
+    <img src="assets/pty-icon.jpg" alt="" width="58" height="58" loading="lazy">
+    <span><b>Partyo</b><i data-en="Eight party games on one phone, ready in seconds." data-tr="Tek telefonda sekiz parti oyunu, saniyeler içinde hazır.">Eight party games on one phone, ready in seconds.</i></span>
+    <em><span class="lbl">App Store</span><span class="arr">→</span></em>
+  </a>
 </section>
 
 <section class="studio" id="studio">
-  <span class="lab" data-en="The studio" data-tr="Stüdyo">The studio</span>
-  <p class="manif rv" data-en="No trend-chasing. Just the &lt;em&gt;feeling of a city&lt;/em&gt;, turned into play." data-tr="Trend kovalamak yok. Sadece bir &lt;em&gt;şehrin hissi&lt;/em&gt; — oyuna dönüşmüş.">No trend-chasing. Just the <em>feeling of a city</em>, turned into play.</p>
-  <p class="studio-sub rv" data-en="Every Hest game starts from a real place — a minibus line, a ferry dock, a football pitch, a living room full of friends, a quiet puzzle before bed. One person designs, codes, draws and ships all of it." data-tr="Her Hest oyunu gerçek bir yerden başlar — bir dolmuş hattı, bir vapur iskelesi, bir futbol sahası, arkadaş dolu bir salon, uyumadan önce sakin bir bulmaca. Hepsini tek kişi tasarlar, yazar, çizer ve yayınlar.">Every Hest game starts from a real place — a minibus line, a ferry dock, a football pitch, a living room full of friends, a quiet puzzle before bed. One person designs, codes, draws and ships all of it.</p>
-  <div class="facts rv">
-    <div><div class="n cn" data-n="7">0</div><div class="l" data-en="Games live" data-tr="Yayında oyun">Games live</div></div>
-    <div><div class="n">2026</div><div class="l" data-en="Established" data-tr="Kuruluş">Established</div></div>
-    <div><div class="n">IST×TOR</div><div class="l" data-en="Two cities" data-tr="İki şehir">Two cities</div></div>
-    <div><div class="n cn" data-n="1">0</div><div class="l" data-en="Person studio" data-tr="Kişilik stüdyo">Person studio</div></div>
+  <div>
+    <blockquote data-en="No trend chasing. Just the &lt;em&gt;feeling of a city&lt;/em&gt;, turned into play." data-tr="Trend kovalamak yok. Sadece bir &lt;em&gt;şehrin hissi&lt;/em&gt;, oyuna dönüşmüş.">No trend chasing. Just the <em>feeling of a city</em>, turned into play.</blockquote>
+    <p data-en="Every Hest game starts from a real place: a minibus line, a ferry dock, a football pitch, a living room full of friends. One person designs, codes, draws and ships all of it." data-tr="Her Hest oyunu gerçek bir yerden başlar: bir dolmuş hattı, bir vapur iskelesi, bir futbol sahası, arkadaş dolu bir salon. Hepsini tek kişi tasarlar, yazar, çizer ve yayınlar.">Every Hest game starts from a real place: a minibus line, a ferry dock, a football pitch, a living room full of friends. One person designs, codes, draws and ships all of it.</p>
+    <div class="facts">
+      <div><b>7</b><span data-en="Games live" data-tr="Yayında oyun">Games live</span></div>
+      <div><b>2026</b><span data-en="Established" data-tr="Kuruluş">Established</span></div>
+      <div><b>IST×TOR</b><span data-en="Two cities" data-tr="İki şehir">Two cities</span></div>
+      <div><b>1</b><span data-en="Person studio" data-tr="Kişilik stüdyo">Person studio</span></div>
+    </div>
   </div>
 </section>
 
-<section class="say" id="say">
-  <span class="lab" style="color:var(--faint)" data-en="Press · feedback · hello" data-tr="Basın · geri bildirim · merhaba">Press · feedback · hello</span>
-  <h2 style="margin-top:12px" data-en="Say hello." data-tr="Merhaba de.">Say hello.</h2>
-  <br>
-  <a class="mail" href="mailto:support@heststudios.com">support@heststudios.com</a>
-  <footer>
-    <span class="cop">© 2026 Hest Studios</span>
-    <div class="fl">
-      <a href="https://x.com/heststudios" target="_blank" rel="noopener">X — @heststudios</a>
+<section class="hello" id="hello">
+  <h2 data-en="Say hello." data-tr="Merhaba de.">Say hello.</h2>
+  <p data-en="Press, feedback, or just to say you beat your friend at Surge Sudoku." data-tr="Basın, geri bildirim, ya da sadece arkadaşını Surge Sudoku'da yendiğini söylemek için.">Press, feedback, or just to say you beat your friend at Surge Sudoku.</p>
+  <a class="hello-pill" href="mailto:support@heststudios.com" data-en="Say hello" data-tr="Merhaba de">Say hello</a>
+  <footer class="site-footer">
+    <span>© 2026 Hest Studios</span>
+    <nav>
+      <a href="https://x.com/heststudios" target="_blank" rel="noopener">X</a>
       <a href="privacy.html" data-en="Privacy" data-tr="Gizlilik">Privacy</a>
       <a href="support.html" data-en="Support" data-tr="Destek">Support</a>
-    </div>
+    </nav>
   </footer>
 </section>
-</main>
 
 <script>
 (function(){
-  var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  "use strict";
+  var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* i18n */
-  var TITLES={en:"Hest Studios — Games with soul",tr:"Hest Studios — Ruhu olan oyunlar"};
+  /* ---------- i18n ---------- */
+  var TITLES = {en:"Hest Studios — Games with soul", tr:"Hest Studios — Ruhu olan oyunlar"};
   function applyLang(l){
-    document.documentElement.lang=l; document.title=TITLES[l]||document.title;
-    document.querySelectorAll('[data-en]').forEach(function(el){
-      var v=l==='tr'?el.dataset.tr:el.dataset.en; if(v==null)return;
-      if(v.indexOf('<')>-1) el.innerHTML=v; else el.textContent=v;
+    document.documentElement.lang = l;
+    document.title = TITLES[l] || document.title;
+    document.querySelectorAll("[data-en]").forEach(function(el){
+      var v = l === "tr" ? el.dataset.tr : el.dataset.en;
+      if (v == null) return;
+      if (v.indexOf("<") > -1) el.innerHTML = v; else el.textContent = v;
     });
-    document.querySelectorAll('.lang button').forEach(function(b){b.classList.toggle('act',b.dataset.l===l);});
-    try{localStorage.setItem('hest-lang',l);}catch(e){}
+    document.querySelectorAll(".lang button").forEach(function(b){
+      b.classList.toggle("act", b.dataset.l === l);
+    });
+    try { localStorage.setItem("hest-lang", l); } catch (e) {}
   }
-  var lang='en';
-  try{lang=localStorage.getItem('hest-lang')||((navigator.language||'').toLowerCase().indexOf('tr')===0?'tr':'en');}catch(e){}
+  var lang = "en";
+  try {
+    lang = localStorage.getItem("hest-lang") ||
+      ((navigator.language || "").toLowerCase().indexOf("tr") === 0 ? "tr" : "en");
+  } catch (e) {}
   applyLang(lang);
-  document.querySelectorAll('.lang button').forEach(function(b){
-    b.addEventListener('click',function(){applyLang(b.dataset.l);});
+  document.querySelectorAll(".lang button").forEach(function(b){
+    b.addEventListener("click", function(){ applyLang(b.dataset.l); });
   });
 
-  /* nav */
-  var nav=document.querySelector('nav');
-  addEventListener('scroll',function(){nav.classList.toggle('stuck',scrollY>24);},{passive:true});
+  /* ---------- scroll scrub (vanilla port of the reference controller) ---------- */
+  var CLIPS = [
+    {clip:"assets/film/ch1.mp4", mobile:"assets/film/ch1-m.mp4"},
+    {clip:"assets/film/ch2.mp4", mobile:"assets/film/ch2-m.mp4"},
+    {clip:"assets/film/ch3.mp4", mobile:"assets/film/ch3-m.mp4"},
+    {clip:"assets/film/ch4.mp4", mobile:"assets/film/ch4-m.mp4"},
+    {clip:"assets/film/ch5.mp4", mobile:"assets/film/ch5-m.mp4"},
+    {clip:"assets/film/ch6.mp4", mobile:"assets/film/ch6-m.mp4"}
+  ];
+  var root = document.getElementById("scrub");
+  var layers = Array.prototype.slice.call(root.querySelectorAll("[data-layer]"));
+  var bands = Array.prototype.slice.call(root.querySelectorAll("[data-band]"));
+  var routeButtons = Array.prototype.slice.call(root.querySelectorAll("[data-jump]"));
+  var progressEl = document.getElementById("progress");
+  if (layers.length !== CLIPS.length || bands.length !== CLIPS.length) return;
 
-  /* reveals */
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){
-    if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
-  });},{threshold:.1});
-  document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+  var coarse = matchMedia("(hover: none) and (pointer: coarse)").matches;
+  var smallVp = matchMedia("(max-width: 860px)");
+  function isMobile(){ return coarse || smallVp.matches; }
 
-  /* count-up */
-  var cio=new IntersectionObserver(function(es){es.forEach(function(e){
-    if(!e.isIntersecting)return; cio.unobserve(e.target);
-    var el=e.target,n=parseInt(el.dataset.n,10);
-    if(reduced){el.textContent=n;return;}
-    var t0=performance.now(),D=900;
-    (function st(now){var k=Math.min((now-t0)/D,1),ease=1-Math.pow(1-k,3);
-      el.textContent=Math.round(ease*n); if(k<1)requestAnimationFrame(st);})(t0);
-  });},{threshold:.5});
-  document.querySelectorAll('.cn[data-n]').forEach(function(el){cio.observe(el);});
+  var seg = CLIPS.map(function(c, i){
+    return {
+      clip: c.clip, mobile: c.mobile,
+      band: bands[i], layer: layers[i],
+      start: 0, end: 0, current: 0, target: 0,
+      visible: i === 0, loading: false, ready: false, failed: false,
+      loadedSource: null, video: null, objectUrl: null, abort: null
+    };
+  });
+
+  var active = -1, dirty = true, rootTop = 0, total = 1;
+  var viewportH = innerHeight, layoutW = innerWidth, userReady = false;
+
+  function clamp(v, lo, hi){
+    if (lo === undefined) lo = 0;
+    if (hi === undefined) hi = 1;
+    return Math.min(hi, Math.max(lo, v));
+  }
+  function smoothstep(v){ var x = clamp(v); return x * x * (3 - 2 * x); }
+  function sourceFor(s){ return isMobile() && s.mobile ? s.mobile : s.clip; }
+
+  function unload(s){
+    if (s.abort) s.abort.abort();
+    if (s.video) s.video.remove();
+    if (s.objectUrl) URL.revokeObjectURL(s.objectUrl);
+    s.abort = null; s.video = null; s.objectUrl = null; s.loadedSource = null;
+    s.loading = false; s.ready = false; s.failed = false;
+    s.current = s.target;
+    delete s.layer.dataset.videoPainted;
+    delete s.layer.dataset.videoFailed;
+  }
+
+  function layout(){
+    var pageY = scrollY || pageYOffset;
+    rootTop = root.getBoundingClientRect().top + pageY;
+    viewportH = innerHeight;
+    layoutW = innerWidth;
+    seg.forEach(function(s){
+      if (s.loadedSource && s.loadedSource !== sourceFor(s)) unload(s);
+      var r = s.band.getBoundingClientRect();
+      s.start = r.top + pageY - rootTop;
+      s.end = s.start + r.height;
+    });
+    total = Math.max(seg[seg.length - 1].end, viewportH);
+    dirty = true;
+  }
+
+  function prime(video){
+    if (!video || !isMobile()) return;
+    var p = video.play();
+    if (p && p.then) p.then(function(){ video.pause(); }).catch(function(){});
+  }
+
+  function load(s){
+    var source = sourceFor(s);
+    if (reduced || s.loading || s.ready || s.failed || !source) return;
+    s.loading = true;
+    s.loadedSource = source;
+    s.abort = new AbortController();
+    var req = s.abort;
+    fetch(source, {signal: req.signal}).then(function(res){
+      if (!res.ok) throw new Error("clip " + res.status);
+      return res.blob();
+    }).then(function(blob){
+      if (req.signal.aborted || s.loadedSource !== source) return;
+      var url = URL.createObjectURL(blob);
+      var v = document.createElement("video");
+      v.className = "scrub__video";
+      v.muted = true; v.playsInline = true; v.preload = "auto";
+      v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
+      v.src = url;
+      v.addEventListener("loadedmetadata", function(){
+        if (s.video !== v || s.loadedSource !== source) return;
+        s.ready = true; s.loading = false; dirty = true;
+      }, {once: true});
+      v.addEventListener("loadeddata", function(){
+        if (userReady && s.video === v && s.loadedSource === source) prime(v);
+      }, {once: true});
+      v.addEventListener("error", function(){
+        if (s.video !== v) return;
+        v.remove(); URL.revokeObjectURL(url);
+        s.video = null; s.objectUrl = null;
+        s.failed = true; s.loading = false; s.ready = false;
+        delete s.layer.dataset.videoPainted;
+        s.layer.dataset.videoFailed = "true";
+      }, {once: true});
+      v.addEventListener("seeked", function(){
+        if (s.video === v && s.loadedSource === source) s.layer.dataset.videoPainted = "true";
+      }, {once: true});
+      s.layer.appendChild(v);
+      s.objectUrl = url;
+      s.video = v;
+    }).catch(function(err){
+      if (req.signal.aborted || (err && err.name === "AbortError") || s.loadedSource !== source) return;
+      s.layer.dataset.videoFailed = "true";
+      s.failed = true; s.loading = false;
+    });
+  }
+
+  function readScroll(){
+    var pageY = scrollY || pageYOffset;
+    var y = clamp(pageY - rootTop, 0, total);
+    var crossfade = 0.1 * viewportH;
+    var currentIndex = 0;
+    seg.forEach(function(s, i){
+      if (y >= s.start) currentIndex = i;
+      var len = Math.max(s.end - s.start, 1);
+      s.target = clamp((y - s.start) / len);
+      var outside = 0;
+      if (y < s.start) outside = s.start - y;
+      if (y > s.end) outside = y - s.end;
+      var opacity = smoothstep(1 - outside / Math.max(crossfade, 1));
+      if (reduced) opacity = outside === 0 ? 1 : 0;
+      s.visible = opacity > 0.001;
+      s.layer.style.opacity = String(opacity);
+      s.layer.style.zIndex = i === currentIndex ? "2" : "1";
+      if (y > s.start - 1.5 * viewportH && y < s.end + 1.5 * viewportH) load(s);
+    });
+    if (currentIndex !== active){
+      active = currentIndex;
+      routeButtons.forEach(function(b, i){
+        if (i === active) b.setAttribute("aria-current", "step");
+        else b.removeAttribute("aria-current");
+      });
+    }
+    if (progressEl) progressEl.style.transform = "scaleX(" + clamp(y / total) + ")";
+  }
+
+  function updateVideos(){
+    seg.forEach(function(s){
+      var v = s.video;
+      if (!v || !s.ready || v.seeking) return;
+      if (!s.visible && Math.abs(s.current - s.target) < 0.002) return;
+      s.current += (s.target - s.current) * 0.2;
+      var t = clamp(s.current, 0, 0.999) * (v.duration || 1);
+      var eps = isMobile() ? 0.02 : 0.008;
+      if (Math.abs(v.currentTime - t) > eps){
+        try { v.currentTime = t; } catch (e) {}
+      }
+    });
+  }
+
+  function tick(){
+    if (dirty){ dirty = false; readScroll(); }
+    updateVideos();
+    requestAnimationFrame(tick);
+  }
+
+  addEventListener("scroll", function(){ dirty = true; }, {passive: true});
+  addEventListener("resize", function(){
+    if (coarse && innerWidth === layoutW) return;
+    layout();
+  });
+  addEventListener("orientationchange", layout);
+  function firstGesture(){
+    if (userReady) return;
+    userReady = true;
+    seg.forEach(function(s){ prime(s.video); });
+  }
+  addEventListener("pointerdown", firstGesture, {once: true, passive: true});
+  addEventListener("touchstart", firstGesture, {once: true, passive: true});
+
+  routeButtons.forEach(function(b){
+    b.addEventListener("click", function(){
+      var i = parseInt(b.dataset.jump, 10);
+      var s = seg[i];
+      if (!s) return;
+      var top = rootTop + s.start + 0.15 * (s.end - s.start);
+      scrollTo({top: top, behavior: reduced ? "auto" : "smooth"});
+    });
+  });
+
+  layout();
+  requestAnimationFrame(tick);
 })();
 </script>
 </body>
