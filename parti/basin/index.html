@@ -17,12 +17,12 @@
 <meta property="og:image" content="https://heststudios.com/parti/basin/img/tr-1.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..800&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23F2766B'/%3E%3Ctext x='50' y='72' text-anchor='middle' font-family='Arial Black,Arial' font-size='58' font-weight='900' fill='%230F1D2B'%3EH%3C/text%3E%3C/svg%3E">
 <style>
 :root{--bg:#0F1D2B;--surface:#16293B;--ink:#F4EFE4;--muted:rgba(244,239,228,.62);--faint:rgba(244,239,228,.38);
   --hairline:rgba(244,239,228,.14);--accent:#F2766B;
-  --disp:'Caveat',cursive;--body:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',monospace}
+  --disp:'Fraunces',Georgia,serif;--body:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',monospace}
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:inherit}
@@ -32,7 +32,7 @@ img{display:block;max-width:100%}
 
 .bar{display:flex;align-items:center;justify-content:space-between;padding:1.2rem 0}
 .brand{position:relative;display:inline-block;color:var(--ink);text-decoration:none;
-  font-family:var(--disp);font-weight:700;font-size:1.5rem;line-height:1;letter-spacing:.01em}
+  font-family:var(--disp);font-weight:700;font-size:1.2rem;line-height:1;letter-spacing:0}
 .brand svg{position:absolute;right:-3px;bottom:-7px;left:0;width:100%;height:9px;overflow:visible}
 .brand svg path{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round}
 .lang{display:flex;background:rgba(244,239,228,.1);border-radius:999px;padding:3px;font-family:var(--mono);font-size:11px;font-weight:700}
@@ -42,11 +42,11 @@ img{display:block;max-width:100%}
 .kit{display:flex;gap:1.4rem;align-items:center;padding:clamp(1.8rem,5vh,3.2rem) 0 1.4rem}
 .kit img{width:clamp(5rem,9vw,6.5rem);border-radius:22%;box-shadow:0 18px 40px -18px rgba(0,0,0,.7)}
 .kicker{color:var(--accent);font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
-h1{font-family:var(--disp);font-weight:700;font-size:clamp(3rem,7vw,4.6rem);line-height:.9;margin:.25rem 0 .35rem}
+h1{font-family:var(--disp);font-weight:700;font-size:clamp(2.3rem,5.2vw,3.7rem);line-height:1.02;margin:.25rem 0 .35rem}
 .sub{color:var(--muted)}
 .cta{display:flex;flex-wrap:wrap;gap:.8rem;margin:.4rem 0 clamp(1.8rem,4vh,2.6rem)}
 .pill{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.6rem;border-radius:999px;
-  font-family:var(--disp);font-size:1.2rem;font-weight:600;text-decoration:none;transition:transform .25s,border-color .25s}
+  font-family:var(--disp);font-size:.95rem;font-weight:600;text-decoration:none;transition:transform .25s,border-color .25s}
 .pill.solid{background:var(--accent);color:var(--bg);box-shadow:0 14px 30px -14px rgba(0,0,0,.6)}
 .pill.ghost{border:1px solid var(--hairline)}
 .pill.ghost:hover{border-color:var(--accent)}
@@ -54,7 +54,7 @@ h1{font-family:var(--disp);font-weight:700;font-size:clamp(3rem,7vw,4.6rem);line
 
 section{padding:clamp(1.8rem,4vh,2.6rem) 0;border-top:1px solid var(--hairline)}
 .label{color:var(--faint);font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.4rem}
-h2{font-family:var(--disp);font-weight:700;font-size:clamp(2rem,3.8vw,2.7rem);line-height:1;margin-bottom:1rem}
+h2{font-family:var(--disp);font-weight:700;font-size:clamp(1.7rem,3.2vw,2.3rem);line-height:1.05;margin-bottom:1rem}
 section p{max-width:65ch;color:var(--muted);margin-bottom:.9rem}
 section p b{color:var(--ink);font-weight:600}
 
@@ -64,7 +64,7 @@ section p b{color:var(--ink);font-weight:600}
 .facts a{color:var(--ink)}
 
 .games{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 2.4rem;max-width:56rem}
-.game b{display:block;font-family:var(--disp);font-size:1.55rem;font-weight:700;line-height:1.05}
+.game b{display:block;font-family:var(--disp);font-size:1.25rem;font-weight:700;line-height:1.15}
 .game p{color:var(--muted);font-size:.92rem;margin:.2rem 0 0;max-width:38ch}
 .maraton{margin-top:1.4rem!important}
 @media(max-width:640px){.games{grid-template-columns:1fr}}

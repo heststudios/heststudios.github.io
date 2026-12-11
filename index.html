@@ -14,14 +14,14 @@
 <meta name="theme-color" content="#0F1D2B">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..800&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23F2766B'/%3E%3Ctext x='50' y='72' text-anchor='middle' font-family='Arial Black,Arial' font-size='58' font-weight='900' fill='%230F1D2B'%3EH%3C/text%3E%3C/svg%3E">
 <style>
 :root{
   --bg:#0F1D2B; --surface:#16293B; --ink:#F4EFE4;
   --muted:rgba(244,239,228,.62); --faint:rgba(244,239,228,.38);
   --hairline:rgba(244,239,228,.14); --accent:#F2766B;
-  --disp:'Caveat',cursive;
+  --disp:'Fraunces',Georgia,serif;
   --body:'Inter Tight',system-ui,sans-serif;
   --mono:'JetBrains Mono',monospace;
 }
@@ -38,7 +38,7 @@ button{font:inherit;color:inherit}
   background:linear-gradient(to bottom,rgba(15,29,43,.8),transparent)}
 .site-nav>*{pointer-events:auto}
 .brand{position:relative;display:inline-block;color:var(--ink);text-decoration:none;
-  font-family:var(--disp);font-weight:700;font-size:1.65rem;line-height:1;letter-spacing:.01em}
+  font-family:var(--disp);font-weight:700;font-size:1.25rem;line-height:1;letter-spacing:0}
 .brand svg{position:absolute;right:-3px;bottom:-8px;left:0;width:100%;height:10px;overflow:visible}
 .brand svg path{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:130;stroke-dashoffset:0}
 .brand:hover svg path{animation:redraw .6s ease}
@@ -83,25 +83,25 @@ button{font:inherit;color:inherit}
 .chapter__kicker{max-width:34ch;margin:0 0 1rem;color:var(--accent);font-family:var(--mono);
   font-size:.8rem;font-weight:500;letter-spacing:.04em}
 .chapter__title{max-width:13ch;margin:0;color:var(--ink);font-family:var(--disp);
-  font-size:clamp(3.1rem,7vw,7rem);font-weight:700;line-height:.92;letter-spacing:0;text-wrap:balance}
+  font-size:clamp(2.6rem,5.8vw,5.8rem);font-weight:700;line-height:1;letter-spacing:-.01em;text-wrap:balance}
 .chapter__body{max-width:42ch;margin:1.5rem 0 0;color:var(--muted);font-size:clamp(1rem,1.35vw,1.2rem);line-height:1.55}
 .chapter__actions{display:flex;flex-wrap:wrap;align-items:center;gap:1.1rem;margin-top:2rem}
 
 /* CTA garments */
 .journey-cue{display:inline-flex;align-items:center;gap:.55rem;padding:.85rem 1.5rem;border:1px solid var(--hairline);
-  border-radius:999px;color:var(--ink);font-family:var(--disp);font-size:1.2rem;font-weight:600;text-decoration:none;
+  border-radius:999px;color:var(--ink);font-family:var(--disp);font-size:.95rem;font-weight:600;text-decoration:none;
   transition:background .3s,border-color .3s,color .3s,transform .2s}
 .journey-cue:hover{border-color:var(--accent);background:var(--accent);color:var(--bg)}
 .journey-cue:active{transform:translateY(2px)}
 .store-link{position:relative;display:inline-flex;align-items:center;gap:.5rem;padding-bottom:.2rem;
-  color:var(--ink);font-family:var(--disp);font-size:1.25rem;font-weight:600;text-decoration:none}
+  color:var(--ink);font-family:var(--disp);font-size:1rem;font-weight:600;text-decoration:none}
 .store-link svg{width:.95rem;height:.95rem;flex:none;fill:currentColor}
 .store-link::after{position:absolute;right:0;bottom:0;left:0;height:2px;content:"";background:var(--accent);
   transform:scaleX(0);transform-origin:left center;transition:transform .3s cubic-bezier(.2,1,.3,1)}
 .store-link:hover::after{transform:scaleX(1)}
 .trio{display:flex;flex-direction:column;gap:.55rem;margin-top:1.4rem}
 .trio a{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .8rem;width:fit-content;color:var(--ink);text-decoration:none}
-.trio b{position:relative;font-family:var(--disp);font-size:clamp(1.9rem,3.4vw,2.9rem);font-weight:700;line-height:1.05}
+.trio b{position:relative;font-family:var(--disp);font-size:clamp(1.5rem,2.6vw,2.2rem);font-weight:700;line-height:1.1}
 .trio b::after{position:absolute;right:0;bottom:2px;left:0;height:2px;content:"";background:var(--accent);
   transform:scaleX(0);transform-origin:left center;transition:transform .3s cubic-bezier(.2,1,.3,1)}
 .trio a:hover b::after{transform:scaleX(1)}
@@ -116,12 +116,12 @@ button{font:inherit;color:inherit}
   .chapter__copy{width:min(100%,36rem)}
   .chapter__copy::before{inset:-3rem -2rem;
     background:linear-gradient(to top,var(--bg) 0%,rgba(15,29,43,.82) 58%,transparent 100%)}
-  .chapter__title{max-width:14ch;font-size:clamp(2.7rem,12vw,5rem)}
+  .chapter__title{max-width:14ch;font-size:clamp(2.2rem,10vw,4.2rem)}
 }
 
 /* ---------------- all games ---------------- */
 .all-games{padding:clamp(4.5rem,9vh,7.5rem) clamp(1.25rem,5vw,4rem);max-width:68rem;margin:0 auto}
-.all-games h2{margin:0;font-family:var(--disp);font-size:clamp(2.5rem,5.2vw,4.2rem);font-weight:700;letter-spacing:0}
+.all-games h2{margin:0;font-family:var(--disp);font-size:clamp(2rem,4.4vw,3.4rem);font-weight:700;letter-spacing:-.01em}
 .all-games>p{margin:.5rem 0 clamp(1.8rem,4vh,3rem);color:var(--muted)}
 .game-row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(.9rem,2.4vw,1.6rem);
   padding:1.1rem clamp(.4rem,1.4vw,1rem);border-top:1px solid var(--hairline);color:var(--ink);text-decoration:none;transition:background .25s}
@@ -129,7 +129,7 @@ button{font:inherit;color:inherit}
 .game-row:hover{background:rgba(22,41,59,.72)}
 .game-row img{width:clamp(2.9rem,4.6vw,3.6rem);height:clamp(2.9rem,4.6vw,3.6rem);border-radius:24%;
   box-shadow:0 10px 22px -10px rgba(0,0,0,.6)}
-.game-row b{display:block;font-family:var(--disp);font-size:clamp(1.4rem,2.5vw,1.8rem);font-weight:700;letter-spacing:.01em}
+.game-row b{display:block;font-family:var(--disp);font-size:clamp(1.15rem,2.2vw,1.5rem);font-weight:700;letter-spacing:0}
 .game-row i{display:block;margin-top:.15rem;color:var(--muted);font-size:.92rem;font-style:normal}
 .game-row em{display:inline-flex;align-items:center;gap:.45rem;color:var(--faint);font-family:var(--mono);
   font-size:.75rem;font-style:normal;letter-spacing:.05em;white-space:nowrap}
@@ -141,22 +141,22 @@ button{font:inherit;color:inherit}
 /* ---------------- studio ---------------- */
 .studio{border-top:1px solid var(--hairline);padding:clamp(4.5rem,10vh,8rem) clamp(1.25rem,5vw,4rem)}
 .studio>div{max-width:56rem;margin:0 auto;text-align:center}
-.studio blockquote{margin:0;font-family:var(--disp);font-size:clamp(2.1rem,4.6vw,3.6rem);font-weight:700;
-  letter-spacing:0;line-height:1.05}
+.studio blockquote{margin:0;font-family:var(--disp);font-size:clamp(1.8rem,3.9vw,3.1rem);font-weight:700;
+  letter-spacing:-.01em;line-height:1.15}
 .studio blockquote em{color:var(--accent);font-style:normal}
 .studio blockquote+p{max-width:44em;margin:1.4rem auto 0;color:var(--muted)}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;max-width:46rem;
   margin:clamp(2.2rem,5vh,3.4rem) auto 0;border-top:1px solid var(--hairline);padding-top:clamp(1.6rem,3.5vh,2.4rem)}
-.facts b{display:block;font-family:var(--disp);font-size:clamp(1.8rem,3.2vw,2.5rem);font-weight:700}
+.facts b{display:block;font-family:var(--disp);font-size:clamp(1.45rem,2.7vw,2.1rem);font-weight:700}
 .facts span{display:block;margin-top:.3rem;color:var(--faint);font-family:var(--mono);font-size:.68rem;letter-spacing:.06em}
 @media(max-width:700px){.facts{grid-template-columns:repeat(2,1fr);gap:1.4rem}}
 
 /* ---------------- hello + footer ---------------- */
 .hello{border-top:1px solid var(--hairline);padding:clamp(4.5rem,9vh,7rem) clamp(1.25rem,5vw,4rem);text-align:center}
-.hello h2{margin:0;font-family:var(--disp);font-size:clamp(3.2rem,7vw,5.6rem);font-weight:700;letter-spacing:0}
+.hello h2{margin:0;font-family:var(--disp);font-size:clamp(2.5rem,5.6vw,4.6rem);font-weight:700;letter-spacing:-.01em}
 .hello p{margin:.8rem auto 1.8rem;max-width:34em;color:var(--muted)}
 .hello-pill{display:inline-flex;align-items:center;gap:.6rem;padding:1rem 2.1rem;border-radius:999px;
-  background:var(--accent);color:var(--bg);font-family:var(--disp);font-size:1.35rem;font-weight:600;text-decoration:none;
+  background:var(--accent);color:var(--bg);font-family:var(--disp);font-size:1.05rem;font-weight:600;text-decoration:none;
   transition:transform .3s cubic-bezier(.2,1.5,.4,1);box-shadow:0 14px 30px -14px rgba(0,0,0,.6)}
 .hello-pill:hover{transform:translateY(-3px)}
 .hello-pill:active{transform:scale(.98)}
@@ -164,7 +164,7 @@ button{font:inherit;color:inherit}
 .site-footer{position:relative;overflow:hidden;border-top:1px solid var(--hairline);background:var(--surface)}
 .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:2rem;max-width:68rem;margin:0 auto;
   padding:clamp(2.5rem,6vh,4rem) clamp(1.25rem,5vw,4rem) 1.5rem}
-.foot-brand b{display:block;font-family:var(--disp);font-size:2.1rem;font-weight:700;line-height:1}
+.foot-brand b{display:block;font-family:var(--disp);font-size:1.6rem;font-weight:700;line-height:1}
 .foot-brand p{margin:.6rem 0 0;max-width:24ch;color:var(--muted);font-size:.92rem}
 .foot-col{display:flex;flex-direction:column;align-items:flex-start;gap:.6rem}
 .foot-col>span{margin-bottom:.35rem;color:var(--faint);font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase}
@@ -172,8 +172,8 @@ button{font:inherit;color:inherit}
 .foot-col a:hover{color:var(--accent)}
 .foot-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem;max-width:68rem;margin:0 auto;
   padding:1rem clamp(1.25rem,5vw,4rem) 0;border-top:1px solid var(--hairline);color:var(--faint);font-family:var(--mono);font-size:.72rem}
-.foot-mark{margin-top:.4rem;transform:translateY(26%);color:rgba(242,118,107,.09);font-family:var(--disp);font-weight:700;
-  font-size:clamp(4.5rem,17vw,15rem);line-height:.8;text-align:center;white-space:nowrap;pointer-events:none;user-select:none}
+.foot-mark{margin-top:.4rem;transform:translateY(28%);color:rgba(242,118,107,.09);font-family:var(--disp);font-weight:700;
+  font-size:clamp(3.6rem,13vw,11.5rem);line-height:.8;text-align:center;white-space:nowrap;pointer-events:none;user-select:none}
 @media(max-width:760px){.foot-grid{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}}
 
 @media(prefers-reduced-motion:reduce){
